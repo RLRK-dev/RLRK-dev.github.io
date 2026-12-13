@@ -18,14 +18,9 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .film-controls input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:white;border:none}
 .visual-hero :focus-visible{outline:3px solid #fff;outline-offset:4px}
 .routing-index{border-block:5px solid var(--sky);border-bottom-width:1px;background:#fff}
-.routing-index-inner{margin:0 5.25%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:clamp(110px,10vw,162px);padding:20px 0}
-.routing-index h2{font:700 clamp(18px,1.82vw,30px)/1.5 var(--sans);margin:0;letter-spacing:.01em}
-.routing-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:54%}
-.routing-chapters button{min-height:55px;background:none;border:0;border-left:1px solid var(--rule);display:grid;align-content:center;gap:4px;padding:4px 4px 4px clamp(12px,2vw,38px);cursor:pointer;font:600 clamp(14px,1.24vw,20px)/1.5 var(--sans);text-align:left;color:var(--ink);transition:color .16s}
-.routing-chapters button:is([aria-current],:hover){color:var(--link);box-shadow:inset 3px 0 var(--sky)}
-.routing-chapters time{font:500 clamp(13px,1vw,16px)/1.4 var(--mono);color:var(--link)}
+.routing-index h2{font:700 clamp(18px,1.82vw,30px)/1.5 var(--sans);margin:0 5.25%;padding:clamp(16px,1.65vw,26px) 0;letter-spacing:.01em}
 @media(min-width:1800px){.visual-hero{height:min(48vw,1020px)}}
-@media(max-width:980px){.visual-hero{height:clamp(360px,51vw,500px)}.routing-index-inner{margin-inline:4%}.routing-chapters button{font-size:14px}.film-controls{gap:9px}}
+@media(max-width:980px){.visual-hero{height:clamp(360px,51vw,500px)}.routing-index h2{margin-inline:4%}.film-controls{gap:9px}}
 @media(max-width:730px){
  .visual-hero{height:auto;display:flex;flex-direction:column}
  .visual-hero .hero-film,.visual-hero .film-fallback{position:static;width:100%;height:auto;aspect-ratio:16/9;object-position:center}
@@ -36,9 +31,6 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
  html[lang=en] .visual-hero .hero-title{font-size:clamp(25px,7vw,44px)}
  .film-controls{bottom:auto;top:calc(56.25vw - 52px);left:5.25%;right:5.25%}
  .film-controls input{flex:1;min-width:50px}
- .routing-index-inner{display:block;margin:0 5.25%}
- .routing-chapters{width:100%;margin-top:14px}
- .routing-chapters button{padding:4px 4px 4px 2vw;font-size:clamp(12px,3.1vw,15px);align-content:start}
- .routing-chapters time{font-size:12px}
+ .routing-index h2{margin-inline:5.25%}
 }
 @media(prefers-reduced-motion:reduce){.visual-hero *{transition:none!important}}

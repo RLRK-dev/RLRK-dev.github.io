@@ -6,7 +6,6 @@
   const bar = document.querySelector('.film-controls');
   const time = bar.querySelector('output');
   const seek = bar.querySelector('input');
-  const chapters = [...document.querySelectorAll('.routing-chapters button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = film.getBoundingClientRect().bottom > 0;
   let intent = 'auto';
@@ -19,11 +18,6 @@
     seek.value = t;
     seek.style.setProperty('--played', (100 * t / seek.max) + '%');
     seek.setAttribute('aria-valuetext', clock(t));
-    chapters.forEach((button, i) => {
-      if (t >= +button.dataset.start && t < +(chapters[i + 1]?.dataset.start ?? seek.max)) {
-        button.setAttribute('aria-current','time');
-      } else button.removeAttribute('aria-current');
-    });
   }
   function sync() {
     const label = film.paused ? (ja ? '動画を再生' : 'Play video') : (ja ? '動画を一時停止' : 'Pause video');
@@ -51,7 +45,6 @@
     failed = true;
     bar.hidden = true;
     film.hidden = true;
-    document.querySelector('.routing-chapters').hidden = true;
     document.querySelector('.film-fallback').hidden = false;
   });
   toggle.addEventListener('click', () => {
@@ -63,17 +56,6 @@
     film.currentTime = +seek.value;
     progress();
   });
-  chapters.forEach(button => button.addEventListener('click', () => {
-    if (failed) return;
-    const r = film.getBoundingClientRect();
-    const top = document.querySelector('#site-header').offsetHeight;
-    if (r.top < top - 10 || r.bottom > innerHeight)
-      document.querySelector('#top').scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
-    load();
-    film.currentTime = Number(button.dataset.start);
-    intent = 'play';
-    playback();
-  }));
   document.addEventListener('visibilitychange', playback);
   reduced.addEventListener('change', () => { intent = 'auto'; playback(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
@@ -81,7 +63,6 @@
     playback();
   }).observe(film);
   bar.hidden = false;
-  document.querySelector('.routing-chapters').hidden = false;
   sync(); progress(); playback();
 })();
 
