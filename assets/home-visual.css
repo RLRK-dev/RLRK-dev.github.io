@@ -1,3 +1,5 @@
+/* Jump past the line video when navigating to the contact section. */
+html:has(#contact:target){scroll-behavior:auto}
 /* The active cable and the two contact points occupy x = 42–71% of the camera frame. */
 .visual-hero{isolation:isolate;position:relative;margin-top:var(--mast);height:clamp(440px,min(48vw,100svh - var(--mast) - 120px),860px);background:#071c2e;color:#fff;overflow:hidden}
 .visual-hero .hero-film,.film-fallback{display:block;position:absolute;inset:0 0 0 auto;z-index:-2;width:92%;height:100%;object-fit:cover;object-position:40% 49%}
