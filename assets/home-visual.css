@@ -1,7 +1,7 @@
 /* Jump past the line video when navigating to the contact section. */
 html:has(#contact:target){scroll-behavior:auto}
 /* The active cable and the two contact points occupy x = 42–71% of the camera frame. */
-.visual-hero{isolation:isolate;position:relative;margin-top:var(--mast);height:clamp(440px,min(48vw,100svh - var(--mast) - 120px),860px);background:#071c2e;color:#fff;overflow:hidden}
+.visual-hero{isolation:isolate;position:relative;margin-top:var(--mast);height:clamp(440px,min(48vw,100svh - var(--mast) - 120px),860px);background:#071c2e;color:#fff;overflow:hidden;border-bottom:5px solid var(--sky)}
 .visual-hero .hero-film,.film-fallback{display:block;position:absolute;inset:0 0 0 auto;z-index:-2;width:92%;height:100%;object-fit:cover;object-position:40% 49%}
 .visual-hero::after{position:absolute;content:"";pointer-events:none;inset:0;z-index:-1;background:linear-gradient(90deg,#071c2e 8%,#071c2ece 25%,#071c2e5a 43%,#071c2e00 64%),linear-gradient(0deg,#06142299,transparent 25%)}
 .hero-film-content{height:100%;display:flex;align-items:center;padding-left:5.25vw}
@@ -19,10 +19,8 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .film-controls input::-webkit-slider-thumb{width:11px;height:11px;border-radius:50%;appearance:none;background:white}
 .film-controls input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:white;border:none}
 .visual-hero :focus-visible{outline:3px solid #fff;outline-offset:4px}
-.routing-index{border-block:5px solid var(--sky);border-bottom-width:1px;background:#fff}
-.routing-index h2{font:700 clamp(18px,1.82vw,30px)/1.5 var(--sans);margin:0 5.25%;padding:clamp(16px,1.65vw,26px) 0;letter-spacing:.01em}
 @media(min-width:1800px){.visual-hero{height:min(48vw,1020px)}}
-@media(max-width:980px){.visual-hero{height:clamp(360px,51vw,500px)}.routing-index h2{margin-inline:4%}.film-controls{gap:9px}}
+@media(max-width:980px){.visual-hero{height:clamp(360px,51vw,500px)}.film-controls{gap:9px}}
 @media(max-width:730px){
  .visual-hero{height:auto;display:flex;flex-direction:column}
  .visual-hero .hero-film,.visual-hero .film-fallback{position:static;width:100%;height:auto;aspect-ratio:16/9;object-position:center}
@@ -33,6 +31,5 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
  html[lang=en] .visual-hero .hero-title{font-size:clamp(25px,7vw,44px)}
  .film-controls{bottom:auto;top:calc(56.25vw - 52px);left:5.25%;right:5.25%}
  .film-controls input{flex:1;min-width:50px}
- .routing-index h2{margin-inline:5.25%}
 }
 @media(prefers-reduced-motion:reduce){.visual-hero *{transition:none!important}}
