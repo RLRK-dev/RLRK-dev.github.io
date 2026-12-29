@@ -15,7 +15,7 @@
           <span>柏の葉</span>
         </a><button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span aria-hidden="true"></span></button><nav class="site-nav" id="site-nav" aria-label="メインナビゲーション"><a href="/">ホーム</a><a href="/vision/">ビジョン</a><a href="/technology/" aria-current="page">技術</a><a href="/cases/">事例</a><a href="/services/">サービス</a><a class="info-contact" role="link" aria-disabled="true">お問い合わせ（準備中）</a><a href="/en/technology/" lang="en" hreflang="en">English</a></nav></div></header><main id="main">
 <div class="lead"><span class="blue-label" lang="en">TECHNOLOGY</span><h1>ロボット制御の仕組み</h1><p>部品をつかんで運ぶ作業を例に、ロボットが動きを調整する仕組みと、次の動作を選ぶ仕組みを説明します。</p></div>
-<nav class="way" aria-label="ページ内の目次"><a href="#gqarl">動作の補正</a><a href="#wmso">次の動作の選択</a><a href="#verification">シミュレーターで確認したこと</a></nav>
+<nav class="way" aria-label="ページ内の目次"><a href="#gqarl">動作の補正</a><a href="#wmso">次の動作の選択</a></nav>
 <section id="gqarl" class="section-row"><div><h2>動作を学び、補正する</h2><p>見本から学んだ基本動作を、部品の状態に合わせて補正する技術を研究開発しています。この技術を「<strong>GQARL</strong>」と呼んでいます。</p></div><div><h3>模倣学習で基本動作を学ぶ</h3>
  <p>ロボットや部品の状態と、そのときに見本として示した動作を組にして学習します。学習したモデルは、現在の状態をもとに、ロボットアームやグリッパーの基本動作を出力します。</p>
  <h3>強化学習で補正量を学ぶ</h3>
@@ -28,10 +28,6 @@
  <h3>部品をつかんだ後の判断</h3>
  <p>部品を安定してつかめた場合は、持ち上げる動作に進みます。ずれがある場合は、現在の部品の位置とグリッパーの状態をもとに、つかみ直しに必要な条件が整っているかを判定します。</p>
  <p>私たちは、途中からやり直せる場合と、作業を止めて人が確認すべき場合を分ける条件も研究しています。</p></div></section>
-<section id="verification" class="section-row"><div><h2>シミュレーターで確認したこと</h2><p>検証環境には、ロボット制御器を再現するシミュレーター「URSim」、ROS 2（ロボット制御ソフトウェアの基盤）、Universal Robots公式ドライバーを使用しました。</p></div><div><h3><span class="keep">制御ソフトウェアと</span><span class="keep">ロボット制御器の通信</span></h3>
- <p>URSimに指令を送り、ロボットの状態を取得して記録できることを確認しました。</p>
- <p>データを取得できなかった箇所の記録と、通信が切れたときや再接続したときの処理も確認しました。</p>
- <p class="result">URSimで確認した範囲は、通信と記録です。実機での組付け作業の成否や精度は、この確認の対象外です。</p></div></section>
 
 <nav class="endlinks" aria-label="関連ページ"><a class="rlr-link" href="/cases/">研究事例を見る →</a><a class="rlr-link" href="/services/">提供範囲を見る →</a></nav>
 </main><section class="closing closing--footer" aria-label="サイト情報"><div class="shell"><footer class="site-footer"><p class="footer-wordmark">RLR 柏の葉</p><div class="footer-details"><nav class="footer-page-links" aria-label="サイト案内"><a href="/">ホーム</a><a href="/vision/">ビジョン</a><a href="/technology/" aria-current="page">技術</a><a href="/cases/">事例</a><a href="/services/">サービス</a></nav><div class="footer-meta">© 2026 RLR 柏の葉</div></div></footer></div></section><script id="common-header-js">(()=>{const b=document.getElementById("menu-button"),n=document.getElementById("site-nav");if(!b||!n)return;const t=document.documentElement.lang==="ja"?["メニューを開く","メニューを閉じる"]:["Open menu","Close menu"];const set=o=>{n.classList.toggle("is-open",o);b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",t[+o])};b.addEventListener("click",()=>set(b.getAttribute("aria-expanded")!=="true"));n.addEventListener("click",e=>{if(e.target.closest("a[href]"))set(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&b.getAttribute("aria-expanded")==="true"){set(false);b.focus()}})})()</script><script id="common-header-focus-js">(()=>{const h=document.getElementById("site-header"),b=document.getElementById("menu-button");if(!h||!b)return;document.addEventListener("focusin",e=>{if(b.getAttribute("aria-expanded")==="true"&&!h.contains(e.target))b.click()})})()</script></body></html>
