@@ -48,18 +48,14 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .home-offer .offer-given{padding-top:12px;color:var(--ink)}
 .home-offer .offer-given strong{display:block;font-size:13px;color:var(--ink-soft)}
 .home-offer .offer-close{margin-top:20px}
-.home-offer .offer-next{margin-top:clamp(26px,2.6vw,38px);padding:20px 24px;background:var(--mist)}
-.home-offer .offer-next h3{margin-bottom:6px}
-.home-offer .offer-next p{max-width:62em}
 html[lang=ja] :is(.home-offer h3,.home-offer p,#core #core-title,#core .concept-label){word-break:auto-phrase}
 html[lang=ja] #purpose #purpose-title{word-break:keep-all}
 @media(max-width:830px){
  .home-offer .offer-list{grid-template-columns:minmax(0,1fr);gap:26px}
  .home-offer .offer-list>li{display:block}
- .home-offer .offer-next{padding:16px 18px}
 }
 @media print{
- .home-offer .offer-list>li,.home-offer .offer-next,#introduction .hero-art,#purpose svg{break-inside:avoid}
+ .home-offer .offer-list>li,#introduction .hero-art,#purpose svg{break-inside:avoid}
  #tools details::details-content{content-visibility:visible}
  #tools summary::after{display:none}
  html body #site-header{position:static}
