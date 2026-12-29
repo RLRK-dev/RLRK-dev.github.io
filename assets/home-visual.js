@@ -227,3 +227,27 @@
   window.addEventListener('hashchange', followHash);
   followHash();
 })();
+
+// The 3D view of the line: nothing is fetched before its button is pressed.
+(() => {
+  const figure = document.getElementById('line-3d');
+  const button = figure && figure.querySelector('.line-3d-open');
+  if (!button) return;
+  const words = button.querySelector('span');
+  const label = words.textContent;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-busy') === 'true') return;
+    button.setAttribute('aria-busy', 'true');
+    words.textContent = button.dataset.busy;
+    import(figure.dataset.src).then(viewer => viewer.open(figure)).then(canvas => {
+      figure.querySelector('.line-3d-stage > img').remove();
+      button.remove();
+      canvas.focus({preventScroll: true});
+    }).catch(() => {
+      figure.querySelectorAll('.line-3d-stage > :not(img):not(.line-3d-open), .line-3d-panel > *').forEach(part => part.remove());
+      button.removeAttribute('aria-busy');
+      words.textContent = button.dataset.fail || label;
+    });
+  });
+})();
