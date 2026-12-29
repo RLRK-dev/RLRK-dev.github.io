@@ -1,5 +1,5 @@
 
-/* Light page canvas requested by the user on 2026-10-29. */
+/* Light page canvas. */
 html:not(.report-theme-dark){background:#fff;color-scheme:light}
 body:not(.report-dark){--paper:#fff;--paper-deep:#fff;--paper-soft:#fff;background:#fff}
 body:not(.report-dark)::before{display:none}

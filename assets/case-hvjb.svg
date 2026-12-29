@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="caption">
+<title id="caption">高電圧ジャンクションボックス内で部品の間を通るケーブル</title>
+<defs>
+ <linearGradient id="metal" x2="0.8" y2="1"><stop stop-color="#f9fdff"/><stop offset="1" stop-color="#b9d0df"/></linearGradient>
+ <linearGradient id="shade" x2="0.2" y2="1"><stop stop-color="#d7e9f4"/><stop offset="1" stop-color="#90b2c9"/></linearGradient>
+ <g id="screw" fill="#edf6fb" stroke="#24475f" stroke-width="2"><circle r="8"/><path d="M-4 0H4M0-4V4"/></g>
+ <g id="relay" stroke="#183e58" stroke-width="2.6" stroke-linejoin="round">
+  <rect x="0" y="0" width="113" height="117" rx="9" fill="url(#shade)"/>
+  <rect x="7" y="7" width="99" height="103" rx="6" fill="#ddeef7"/>
+  <rect x="16" y="21" width="81" height="75" fill="#537997" rx="5"/>
+  <circle cx="56" cy="58" r="33" fill="#aecbdf"/><circle cx="56" cy="58" r="25" fill="url(#metal)"/>
+  <path d="M42 57H70" stroke-width="2"/><path d="M21 10h20M71 10h20" stroke="#6688a2"/>
+ </g>
+ <g id="terminal" stroke="#153c55" stroke-width="2.4"><rect x="-25" y="-23" width="50" height="46" fill="url(#metal)" rx="4"/><circle r="14" fill="#96b5ce"/><use href="#screw"/></g>
+</defs>
+<rect width="640" height="360" fill="#f1f7fb"/>
+<g stroke="#183d56" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M82 59H128V25H189V51H445V25H508V51H555V113H583V169H555V277H494V328H431V302H187V328H125V305H82Z" fill="#adc7d9"/>
+ <use href="#screw" x="158" y="40"/><use href="#screw" x="477" y="40"/><use href="#screw" x="155" y="313"/><use href="#screw" x="461" y="313"/>
+ <rect x="69" y="50" width="500" height="251" rx="22" fill="url(#metal)"/>
+ <rect x="82" y="62" width="474" height="226" rx="15" fill="#8aaac0"/>
+ <rect x="92" y="73" width="454" height="207" rx="9" fill="#d7e7f1" stroke-width="2"/>
+ <path d="M96 84H536V270H98ZM101 180H541M357 74V279" fill="none" stroke="#b6cedf" stroke-width="2"/>
+ <use href="#relay" x="122" y="90"/><use href="#relay" x="385" y="148"/>
+ <rect x="269" y="91" width="48" height="80" rx="4" fill="#6285a3"/><path d="M278 104H308M278 115H308M278 126H308M278 137H308M278 148H308M278 159H308" stroke="#d5e7ef"/>
+ <rect x="218" y="227" width="84" height="38" rx="5" fill="#adc2d4"/><use href="#screw" x="237" y="246"/><use href="#screw" x="282" y="246"/>
+ <path d="M42 216H84V275H42ZM34 226H43V265H34ZM555 78H603V137H555ZM603 87H613V128H603Z" fill="url(#shade)"/>
+ <path d="M57 219V272M69 219V272M573 82V133M586 82V133" stroke-width="3"/>
+ <use href="#terminal" x="158" y="245"/><use href="#terminal" x="466" y="108"/>
+ <path d="M84 246H125M500 108H555" fill="none" stroke="#426582" stroke-width="14"/>
+ <path id="line" d="M163 245C213 245 224 209 270 209H308C384 209 312 108 404 108H462" fill="none" stroke="#914217" stroke-width="18"/>
+ <path d="M163 245C213 245 224 209 270 209H308C384 209 312 108 404 108H462" fill="none" stroke="#e4772a" stroke-width="14"/>
+ <path d="M163 242C213 242 224 206 270 206H308C381 206 309 105 404 105H462" fill="none" stroke="#ffba71" stroke-width="2.5"/>
+ <path d="M158 237h27v15h-27ZM466 100h-28v16h28Z" fill="#fac27b" stroke="#90441c" stroke-width="2"/>
+ <use href="#screw" x="158" y="245"/><use href="#screw" x="466" y="108"/>
+ <rect x="276" y="194" width="16" height="30" rx="3" fill="#e5eff4" stroke-width="2"/><rect x="403" y="93" width="16" height="30" rx="3" fill="#e5eff4" stroke-width="2"/>
+</g></svg>

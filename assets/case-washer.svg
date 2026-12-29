@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="enamel" x2=".9" y2="1">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#e6eff5"/><stop offset="1" stop-color="#ccdee9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".12" y1="0" x2=".75" y2="1">
+      <stop stop-color="#2e506a"/><stop offset=".6" stop-color="#517a98"/><stop offset="1" stop-color="#91b3c9"/>
+    </linearGradient>
+    <linearGradient id="tub" x2="0" y2="1">
+      <stop stop-color="#b6cedd"/><stop offset=".28" stop-color="#ecf4f8"/>
+      <stop offset=".64" stop-color="#c9dce8"/><stop offset="1" stop-color="#819fb5"/>
+    </linearGradient>
+    <g id="bolt" stroke-width="1.2">
+      <circle r="2.65" fill="#f1f7fb"/><path d="M-1.2 0h2.4"/>
+    </g>
+    <g id="clip" stroke-width="1.65">
+      <rect x="-4.7" y="-8" width="9.4" height="16" rx="2" fill="#f1f7fb"/>
+      <path d="M-4.5 3.5h9M-4.5 -4.5h9" stroke="#6388a3" stroke-width="1.4"/>
+      <path d="M-2.2 0h4.4"/>
+    </g>
+    <g id="socket" stroke-width="1.8">
+      <rect x="-16" y="-9" width="14" height="18" rx="1.5" fill="#6185a0"/>
+      <path d="M-10 -6H1l4 3v6L1 6h-11Z" fill="#f9fcfe"/>
+      <path d="M-6 -5v10M-2 -5v10" stroke="#8ba7bb" stroke-width="1.5"/>
+    </g>
+    <path id="loom" d="M31 21H167Q181 21 181 35V190Q181 204 167 204H58"/>
+    <path id="branches" d="M62 21q-11 0 -11 12v8q0 12 -12 12H26
+       M113 21q12 0 12 12v15q0 10 11 10h13
+       M181 87q0 13 -13 13h-37
+       M181 137q0 14 -14 14h-19q-12 0 -12 12v8q0 10 -10 10h-21"/>
+    <path id="rib" d="M0 37v115l4 8h6l-3 -9V37Z"/>
+  </defs>
+  <path fill="#f1f7fb" d="M0 0h640v360H0z"/>
+  <path fill="#dae8f1" d="M87 299 310 345 556 300 351 258Z"/>
+  <g fill="none" stroke="#183952" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#304f68" d="m124 283 21 4v13l-7 3-14-3Zm174 35 15 3 14-3v14l-14 4-15-3Zm190-31 21-4v13l-16 4-5-2Z"/>
+    <!-- Upper rim and exposed cross members. -->
+    <path fill="#d8e8f2" d="m112 55 212-37.1 200 40L312 95Z"/>
+    <path fill="#7295ae" d="M147 55 324 24l166 33-178 31Z"/>
+    <path fill="#a5bfd2" d="m147 55 177-31v10L174 60Zm177-31 166 33-25 5-141-28Z"/>
+    <path fill="#dcebf4" d="m212 64 92-16q17-3 40 1l89 18-121 21Z"/>
+    <path fill="#fafcfe" d="m205 46 15-3 164 33-15 3Z"/>
+    <path fill="#e3eff6" d="m168 59 171-30 14 3-170 30Z"/>
+    <path fill="#8dabbe" d="m183 62 170-30v5L196 65Z" stroke-width="1.4"/>
+    <path fill="#466985" d="m276 44 48-9 53 11-48 8Z"/>
+    <path d="m306 44 24 5 20-4m-4-4-17 3" stroke="#acc6d8" stroke-width="2"/>
+    <path fill="#eaf3f8" d="m390 49 21-4 16 4-21 4Z" stroke-width="1.5"/>
+    <!-- Right side, with the cabinet panel removed. -->
+    <g transform="matrix(1 -.175 0 1 312 95)">
+      <path fill="#aec7d9" d="M0 0h212v228H0Z"/>
+      <path fill="#7798b0" d="M12 12h188v203H12Z"/>
+      <path fill="#4f738e" d="m12 12 25 12h137l26-12v203H12Z"/>
+      <path fill="#8eacc0" d="m12 215 26-17h137l25 17Z"/>
+      <path d="M32 15v184m147 1V15M10 197h188" stroke="#b3cad9" stroke-width="2"/>
+      <path d="M42 148 26 199M125 153l19 48" stroke-width="11"/>
+      <path d="M42 148 26 199M125 153l19 48" stroke="#d5e4ee" stroke-width="6.5"/>
+      <path fill="#98b5c9" d="M9 36h132q17 0 17 18v86q0 20-17 20H9Z"/>
+      <path fill="url(#tub)" d="M9 35h119q11 0 11 15v96q0 14-11 14H9Z"/>
+      <path d="M15 70h117M15 77h117m-117 49h117M15 133h117" stroke="#799ab4" stroke-width="1.55"/>
+      <path d="M16 101h121" stroke="#fff" stroke-width="3"/>
+      <g fill="#adc5d5" stroke="#547892" stroke-width="1.5">
+        <use xlink:href="#rib" x="33"/><use xlink:href="#rib" x="87"/>
+        <use xlink:href="#rib" x="113"/>
+      </g>
+      <path fill="#ecf3f7" d="M67 33h12v130H67Z"/>
+      <path d="M73 34v128" stroke="#65859d" stroke-width="1.6"/>
+      <path fill="#d9e6ef" d="M61 86h25v15H61Z"/>
+      <use xlink:href="#bolt" x="67" y="93"/><use xlink:href="#bolt" x="80" y="93"/>
+      <path fill="#91adc0" d="M139 68h14l12 8v42l-12 8h-14Z"/>
+      <path d="M149 76v42m7-37v32" stroke="#3c5e78" stroke-width="1.6"/>
+      <path fill="#a2bcd0" d="M72 166h32l9 9v12l-7 8H70l-7-10v-11Z"/>
+      <path d="M74 173v15m6-15v15m6-15v15" stroke-width="1.6"/>
+      <path d="M43 161v14q0 7-12 7v16" stroke-width="14"/>
+      <path d="M43 161v14q0 7-12 7v16" stroke="#83a4ba" stroke-width="9"/>
+      <path fill="#dceaf2" d="M16 187h29l9 8v19H16Z"/>
+      <circle cx="30" cy="202" r="10" fill="#a5bfce"/>
+      <use xlink:href="#bolt" x="30" y="202"/>
+      <path fill="#e8f1f6" d="M0 0h212v11H0Zm0 216h212v12H0ZM0 11h12v205H0Zm200 0h12v228h-12Z"/>
+      <g>
+        <use xlink:href="#bolt" x="6" y="5.5"/><use xlink:href="#bolt" x="106" y="5.5"/>
+        <use xlink:href="#bolt" x="206" y="5.5"/><use xlink:href="#bolt" x="206" y="112"/>
+        <use xlink:href="#bolt" x="206" y="222"/><use xlink:href="#bolt" x="106" y="222"/>
+        <use xlink:href="#bolt" x="6" y="222"/>
+      </g>
+      <path fill="#456780" d="M13 12h20v26H13ZM13 45h13v16H13Zm138-2h17v24h-17Zm-50 42h24v28h-24Z"/>
+      <!-- Continuous trunk, four branches and retaining clips. -->
+      <g stroke="#583e31">
+        <use xlink:href="#loom" stroke-width="12"/>
+        <use xlink:href="#branches" stroke-width="9"/>
+      </g>
+      <g stroke="#e4772a">
+        <use xlink:href="#loom" stroke-width="8.5"/>
+        <use xlink:href="#branches" stroke-width="5.5"/>
+      </g>
+      <use xlink:href="#loom" stroke="#ffb773" stroke-width="1.6" transform="translate(-1.7 -1.7)"/>
+      <use xlink:href="#socket" x="32" y="21"/>
+      <use xlink:href="#socket" x="29" y="53"/>
+      <use xlink:href="#socket" transform="translate(148 58) rotate(180)"/>
+      <use xlink:href="#socket" x="130" y="100"/>
+      <use xlink:href="#socket" x="107" y="181"/>
+      <use xlink:href="#socket" x="59" y="204"/>
+      <use xlink:href="#clip" x="83" y="21"/><use xlink:href="#clip" x="150" y="21"/>
+      <use xlink:href="#clip" transform="translate(51 40) rotate(90)"/>
+      <use xlink:href="#clip" transform="translate(125 42) rotate(90)"/>
+      <use xlink:href="#clip" transform="translate(181 55) rotate(90)"/>
+      <use xlink:href="#clip" transform="translate(181 118) rotate(90)"/>
+      <use xlink:href="#clip" transform="translate(181 178) rotate(90)"/>
+      <use xlink:href="#clip" x="151" y="100"/><use xlink:href="#clip" x="158" y="151"/>
+      <use xlink:href="#clip" x="87" y="204"/><use xlink:href="#clip" x="144" y="204"/>
+    </g>
+    <!-- Front fascia and the loading door. -->
+    <g transform="matrix(1 .2 0 1 112 55)">
+      <path fill="url(#enamel)" d="M0 0h200v228H0Z"/>
+      <path fill="#edf5f9" d="M0 0h200v43H0Z"/>
+      <path d="M0 5h200M0 211h200" stroke="#6689a2" stroke-width="1.5"/>
+      <rect x="9" y="12" width="60" height="23" rx="2.5" fill="#e0edf5"/>
+      <path d="M17 17h44v5H17Z" fill="#91aebf" stroke-width="1.4"/>
+      <circle cx="98" cy="23" r="14.5" fill="#8eaec4"/>
+      <circle cx="96" cy="22" r="11.5" fill="#f7fbfd"/>
+      <path d="m96 13 0 5" stroke-width="2.6"/>
+      <rect x="123" y="11" width="67" height="25" rx="3" fill="#244965"/>
+      <path d="M131 18h22m-22 6h12" stroke="#9ec5da" stroke-width="1.6"/>
+      <g fill="#c9e0ed" stroke="none"><circle cx="165" cy="24" r="2.8"/><circle cx="173" cy="24" r="2.8"/><circle cx="181" cy="24" r="2.8"/></g>
+      <g transform="translate(99 126)">
+        <circle r="76" fill="#abc3d2" stroke="#85a3b9" stroke-width="1.6"/>
+        <circle r="72.5" fill="#e8f2f8" stroke-width="3.2"/>
+        <circle r="62" fill="#7e9db3" stroke-width="2.6"/>
+        <circle r="55" fill="url(#glass)" stroke-width="3"/>
+        <path d="M-36 24C-16 23 1 42 27 25Q41 16 47 0A47 47 0 0 1-36 30Z" fill="#7599b2" stroke="#32536d" stroke-width="1.6"/>
+        <path d="M-46 5a46 46 0 0 1 33-49" stroke="#b9deed" stroke-width="4"/>
+        <path d="M-33 2a33 33 0 0 1 22-33" stroke="#85a9c1" stroke-width="2.6"/>
+        <path d="M29-25q11 16 8 31" stroke="#9ebdd1" stroke-width="2.5"/>
+        <path d="M65-16q4 17 0 32" stroke="#2d526b" stroke-width="4.5"/>
+        <path d="M-62-31a70 70 0 0 1 102-26" stroke="white" stroke-width="3"/>
+      </g>
+      <rect x="167" y="186" width="24" height="19" rx="3" fill="#e6f1f7" stroke-width="1.6"/>
+      <path d="M175 190h8" stroke="#6c90a8" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>

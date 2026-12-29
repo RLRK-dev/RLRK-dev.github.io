@@ -1,0 +1,139 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="小型制御盤の内部から、ヒンジの近くで余長を持たせた電線を開いた扉の機器に接続する例">
+  <defs>
+    <linearGradient id="cp-coat" x2=".6" y2="1">
+      <stop stop-color="#fafdff"/><stop offset="1" stop-color="#c9dce9"/>
+    </linearGradient>
+    <linearGradient id="cp-edge">
+      <stop stop-color="#7597af"/><stop offset=".45" stop-color="#e5f2fa"/><stop offset="1" stop-color="#87a8bf"/>
+    </linearGradient>
+    <linearGradient id="cp-base" x2="0" y2="1">
+      <stop stop-color="#d4e4ed"/><stop offset="1" stop-color="#edf5fa"/>
+    </linearGradient>
+    <g id="cp-pin" stroke="#355570" stroke-width="1.4">
+      <circle r="3.7" fill="#e9f5fc"/><path d="m-2 2 4-4" fill="none"/>
+    </g>
+    <g id="cp-hinge" stroke="#1d415c" stroke-width="1.8">
+      <path d="M-24-12H23L29-10V10L23 12H-24Z" fill="#7b9ab0"/>
+      <rect x="-6" y="-18" width="12" height="36" rx="3" fill="url(#cp-edge)"/>
+      <path d="M-6-7H6M-6 7H6"/>
+      <use xlink:href="#cp-pin" x="-16"/><use xlink:href="#cp-pin" x="17"/>
+    </g>
+    <g id="cp-din" stroke="#587992" stroke-width="1.4">
+      <path d="M0 0H192V25H0Z" fill="#b2c8d7"/>
+      <path d="M0 4H192M0 21H192" stroke="#edf8ff" stroke-width="3"/>
+      <path d="M5 12.5H187" stroke-width="5" stroke-dasharray="8 6"/>
+    </g>
+    <g id="cp-breaker" stroke="#284b65" stroke-width="1.5">
+      <rect width="22" height="61" rx="2" fill="url(#cp-coat)"/>
+      <path d="M0 15H22M0 46H22" stroke="#809eb4"/>
+      <rect x="4" y="20" width="14" height="19" rx="2" fill="#93aec3"/>
+      <path d="M4 26H18V34H4Z" fill="#1e415d"/>
+      <use xlink:href="#cp-pin" x="11" y="8"/><use xlink:href="#cp-pin" x="11" y="53"/>
+    </g>
+    <g id="cp-relay" stroke="#274c67" stroke-width="1.5">
+      <rect width="19" height="53" rx="1.5" fill="#a7c3d7"/>
+      <rect x="3" y="12" width="13" height="27" rx="1.5" fill="#517897"/>
+      <path d="M6 18H13M6 22H13" stroke="#d9eaf6"/>
+      <use xlink:href="#cp-pin" x="9.5" y="6"/><use xlink:href="#cp-pin" x="9.5" y="46"/>
+    </g>
+    <g id="cp-terminal" stroke="#244863" stroke-width="1.5">
+      <rect width="14" height="37" fill="#b5cedf"/>
+      <use xlink:href="#cp-pin" x="7" y="8"/><use xlink:href="#cp-pin" x="7" y="29"/>
+      <path d="M1 15H13V21H1Z" fill="#698ca8"/>
+    </g>
+    <g id="cp-station" stroke="#1e425f" stroke-width="2">
+      <ellipse rx="28" ry="30" fill="#93b2c9"/>
+      <ellipse rx="22" ry="24" fill="#385d7a"/>
+      <rect x="-16" y="-17" width="32" height="40" rx="3" fill="url(#cp-coat)"/>
+      <path d="M-16-8H16V6H-16Z" fill="#7097b4"/>
+      <path d="M-9-3H8" stroke="#f3faff"/>
+      <path d="M-13 23V31H-3V23M3 23V31H13V23" fill="#406684"/>
+      <use xlink:href="#cp-pin" x="-8" y="15"/><use xlink:href="#cp-pin" x="8" y="15"/>
+    </g>
+    <g id="cp-clip" stroke="#244863" stroke-width="1.5">
+      <rect x="-20" y="-6.5" width="40" height="13" rx="3" fill="url(#cp-coat)"/>
+      <path d="M-8-7H8V7H-8Z" fill="#7599b6"/>
+      <path d="M-5-6V6" stroke="#d6e9f8"/>
+      <use xlink:href="#cp-pin" x="-14"/><use xlink:href="#cp-pin" x="14"/>
+    </g>
+    <path id="cp-loop" d="M264 201V214C264 256 299 275 340 275C387 275 418 247 418 207V178Q418 163 427 155Q435 148 435 139V134"/>
+  </defs>
+  <rect width="640" height="360" fill="#f1f7fb"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 315L59 340H331V329L359 337L605 306V294L331 300Z" fill="#d8e7f0"/>
+    <!-- Cabinet shell and recessed mounting plate -->
+    <g stroke="#193b55" stroke-width="2.3">
+      <path d="M34 18H299L325 34H60L34 18Z" fill="#ecf6fb"/>
+      <path d="M34 18L60 34V333L34 311Z" fill="#87a9c0"/>
+      <path d="M60 34H325V333H60Z" fill="url(#cp-coat)"/>
+      <rect x="72" y="46" width="241" height="275" rx="3" fill="#779bb6"/>
+      <path d="M72 321L87 305H298L313 321Z" fill="#bfd5e4"/>
+      <path d="M313 46L298 60V305L313 321Z" fill="#acc6d8"/>
+      <rect x="87" y="60" width="211" height="245" rx="3" fill="url(#cp-base)" stroke="#50728c" stroke-width="1.6"/>
+    </g>
+    <path d="M39 29L54 39V320" fill="none" stroke="#b3cbdd" stroke-width="1.6"/>
+    <path d="M63 36H321V328" fill="none" stroke="#fff" stroke-width="2"/>
+    <use xlink:href="#cp-pin" x="95" y="68"/><use xlink:href="#cp-pin" x="290" y="68"/>
+    <use xlink:href="#cp-pin" x="95" y="297"/><use xlink:href="#cp-pin" x="290" y="297"/>
+    <use xlink:href="#cp-din" x="97" y="91"/><use xlink:href="#cp-din" x="97" y="169"/>
+    <!-- Internal harness and wiring duct -->
+    <g stroke="#557995" stroke-width="3.2" fill="none">
+      <path d="M121 127V138Q121 144 127 144H192Q201 144 201 152V162"/>
+      <path d="M143 127V158M165 127V139Q165 148 174 148H214Q221 148 221 158V163"/>
+      <path d="M207 130V137Q207 143 214 143H255Q264 143 264 153V166"/>
+      <path d="M232 129V134Q232 138 238 138H270Q278 138 278 147V166"/>
+      <path d="M130 206V264M140 206V245Q140 254 149 254H203Q214 254 214 264"/>
+      <path d="M197 207V223Q197 232 206 232H228Q236 232 236 222V200"/>
+      <path d="M216 207V217Q216 224 222 224H243Q250 224 250 216V201"/>
+      <path d="M117 286V305M127 286V305M165 286V305M175 286V305"/>
+    </g>
+    <path d="M102 261H228V286H102Z" fill="#a9c5d8" stroke="#284c66" stroke-width="1.7"/>
+    <path d="M106 264H226M106 282H226" stroke="#e0eef7" stroke-width="2"/>
+    <path d="M112 273H221" stroke="#62859e" stroke-width="11" stroke-dasharray="3 6"/>
+    <use xlink:href="#cp-breaker" x="110" y="73"/><use xlink:href="#cp-breaker" x="132" y="73"/><use xlink:href="#cp-breaker" x="154" y="73"/>
+    <g stroke="#244760" stroke-width="1.8">
+      <rect x="190" y="75" width="87" height="55" rx="3" fill="#315875"/>
+      <path d="M195 80H272V89H195ZM195 115H272V125H195Z" fill="#b5ccdb"/>
+      <path d="M200 84H269M200 120H269" stroke="#4a6a83" stroke-width="4" stroke-dasharray="4 6"/>
+      <rect x="198" y="94" width="42" height="16" rx="2" fill="#aacddd"/>
+      <path d="M245 97H268M245 105H268" stroke="#d7eaf6" stroke-width="3" stroke-dasharray="3 5"/>
+      <rect x="111" y="154" width="60" height="57" rx="2" fill="url(#cp-coat)"/>
+      <path d="M118 164H164M118 169H164M118 174H164" stroke="#7294ac" stroke-width="2.5"/>
+      <path d="M118 196H164V207H118Z" fill="#456885"/>
+      <path d="M123 201H161" stroke="#cae1ef" stroke-width="4" stroke-dasharray="3 6"/>
+      <rect x="119" y="180" width="28" height="8" fill="#779cb8" stroke="none"/>
+    </g>
+    <use xlink:href="#cp-relay" x="187.5" y="155"/><use xlink:href="#cp-relay" x="206.5" y="155"/>
+    <use xlink:href="#cp-terminal" x="229" y="164"/><use xlink:href="#cp-terminal" x="243" y="164"/>
+    <use xlink:href="#cp-terminal" x="257" y="164"/><use xlink:href="#cp-terminal" x="271" y="164"/>
+    <!-- Inside of the open door, gasket and two hinge pins -->
+    <g stroke="#193b55" stroke-width="2.2">
+      <path d="M351 32L361 30L606 58V306L596 304L351 333Z" fill="#9bbacf"/>
+      <path d="M351 32L597 60V304L351 333Z" fill="url(#cp-coat)"/>
+      <path d="M364 46L586 70V294L364 318Z" fill="#c3d8e7" stroke="#62849f" stroke-width="4.5"/>
+      <path d="M371 54L580 76V288L371 310Z" fill="url(#cp-base)" stroke="#edf7ff" stroke-width="2"/>
+      <path d="M597 60L606 58V306L597 304Z" fill="#779ab4"/>
+      <path d="M551 176H585V189H551Z" fill="#7399b4"/>
+      <ellipse cx="552" cy="182.5" rx="13" ry="15" fill="url(#cp-edge)"/>
+      <path d="M547 181H557V185H547Z" fill="#193b55"/>
+    </g>
+    <use xlink:href="#cp-hinge" x="338" y="79"/><use xlink:href="#cp-hinge" x="338" y="303"/>
+    <g stroke="#577c98" stroke-width="4" fill="none">
+      <path d="M451 133V146Q451 160 465 160H498Q511 160 511 147V141"/>
+      <path d="M527 141V151Q527 172 508 172H460Q440 172 440 191V215"/>
+    </g>
+    <use xlink:href="#cp-station" x="443" y="103"/><use xlink:href="#cp-station" x="519" y="110"/>
+    <path d="M440 214V224Q440 232 449 232H474Q482 232 482 222V210" stroke="#577c98" stroke-width="4" fill="none"/>
+    <use xlink:href="#cp-station" x="490" y="241" transform="rotate(180 490 241)"/>
+    <!-- The same insulated conductor runs from a terminal through two supports to the door. -->
+    <g fill="none">
+      <use xlink:href="#cp-loop" stroke="#294d66" stroke-opacity=".15" stroke-width="13" y="4"/>
+      <use xlink:href="#cp-loop" stroke="#983e17" stroke-width="12"/>
+      <use xlink:href="#cp-loop" stroke="#e4772a" stroke-width="9"/>
+      <use xlink:href="#cp-loop" stroke="#ffb467" stroke-width="2.2" y="-2"/>
+    </g>
+    <path d="M260 203H268M431 135H439" stroke="#284b63" stroke-width="3.8"/>
+    <use xlink:href="#cp-clip" x="266" y="230" transform="rotate(-15 266 230)"/>
+    <use xlink:href="#cp-clip" x="418" y="191"/>
+  </g>
+</svg>

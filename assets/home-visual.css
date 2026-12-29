@@ -46,7 +46,7 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .home-offer .offer-need{font:700 14px/1.55 var(--sans);color:var(--link)}
 .home-offer .offer-list h3{margin:4px 0 6px}
 .home-offer .offer-given{padding-top:12px;color:var(--ink)}
-.home-offer .offer-given strong{display:block;font-size:13px;color:var(--ink-soft)}
+.home-offer .offer-given strong{font-size:13px;color:var(--ink-soft)}
 .home-offer .offer-close{margin-top:20px}
 html[lang=ja] :is(.home-offer h3,.home-offer p,#core #core-title,#core .concept-label){word-break:auto-phrase}
 html[lang=ja] #purpose #purpose-title{word-break:keep-all}
