@@ -1,10 +1,10 @@
 /* Jump past the line video when navigating to the contact section. */
 html:has(#contact:target){scroll-behavior:auto}
 /* The active cable and the two contact points occupy x = 42–71% of the camera frame. */
-.visual-hero{isolation:isolate;position:relative;margin-top:var(--mast);height:clamp(440px,min(48vw,100svh - var(--mast) - 120px),860px);background:#071c2e;color:#fff;overflow:hidden;border-bottom:5px solid var(--sky)}
+.visual-hero{isolation:isolate;position:relative;margin-top:var(--mast);display:grid;min-height:clamp(440px,min(48vw,100svh - var(--mast) - 120px),860px);background:#071c2e;color:#fff;overflow:hidden;border-bottom:5px solid var(--sky)}
 .visual-hero .hero-film,.film-fallback{display:block;position:absolute;inset:0 0 0 auto;z-index:-2;width:92%;height:100%;object-fit:cover;object-position:40% 49%}
 .visual-hero::after{position:absolute;content:"";pointer-events:none;inset:0;z-index:-1;background:linear-gradient(90deg,#071c2e 8%,#071c2ece 25%,#071c2e5a 43%,#071c2e00 64%),linear-gradient(0deg,#06142299,transparent 25%)}
-.hero-film-content{height:100%;display:flex;align-items:center;padding-left:5.25vw}
+.hero-film-content{display:flex;align-items:center;padding-left:5.25vw}
 .hero-film-copy{position:relative;max-width:39.5vw}
 .visual-hero .hero-title{margin:clamp(16px,1.6vw,32px) 0 clamp(28px,3vw,54px);font:700 clamp(25px,3.68vw,75px)/1.43 var(--sans);letter-spacing:.015em;color:white;text-shadow:0 2px 16px #01182988}
 .visual-hero .hero-title .hero-line{color:white;white-space:nowrap}
@@ -19,13 +19,13 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .film-controls input::-webkit-slider-thumb{width:11px;height:11px;border-radius:50%;appearance:none;background:white}
 .film-controls input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:white;border:none}
 .visual-hero :focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media(min-width:1800px){.visual-hero{height:min(48vw,1020px)}}
-@media(max-width:980px){.visual-hero{height:clamp(360px,51vw,500px)}.film-controls{gap:9px}}
+@media(min-width:1800px){.visual-hero{min-height:min(48vw,1020px)}}
+@media(max-width:980px){.visual-hero{min-height:clamp(360px,51vw,500px)}.film-controls{gap:9px}}
 @media(max-width:730px){
- .visual-hero{height:auto;display:flex;flex-direction:column}
+ .visual-hero{min-height:0;display:flex;flex-direction:column}
  .visual-hero .hero-film,.visual-hero .film-fallback{position:static;width:100%;height:auto;aspect-ratio:16/9;object-position:center}
  .visual-hero::after{height:56.25vw;background:linear-gradient(0deg,#071c2e 0%,#071c2e7a 19%,transparent 48%)}
- .hero-film-content{height:auto;padding:18px 5.25% 29px}
+ .hero-film-content{padding:18px 5.25% 29px}
  .hero-film-copy{max-width:none}
  .visual-hero .hero-title{font-size:clamp(22px,6.4vw,36px);margin:10px 0 20px}
  html[lang=en] .visual-hero .hero-title{font-size:clamp(25px,7vw,44px)}
@@ -45,8 +45,6 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .home-offer .offer-list>li{border-top:3px solid var(--sky);padding-top:15px;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-items:start}
 .home-offer .offer-need{font:700 14px/1.55 var(--sans);color:var(--link)}
 .home-offer .offer-list h3{margin:4px 0 6px}
-.home-offer .offer-given{padding-top:12px;color:var(--ink)}
-.home-offer .offer-given strong{font-size:13px;color:var(--ink-soft)}
 .home-offer .offer-close{margin-top:20px}
 html[lang=ja] :is(.home-offer h3,.home-offer p,#core #core-title,#core .concept-label){word-break:auto-phrase}
 html[lang=ja] #purpose #purpose-title{word-break:keep-all}

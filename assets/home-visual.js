@@ -63,6 +63,8 @@
     playback();
   }).observe(film);
   bar.hidden = false;
+  // Without automatic play, look whether there is a film at all: if not, the picture stands without controls.
+  if (reduced.matches) { film.preload = 'metadata'; load(); }
   sync(); progress(); playback();
 })();
 
@@ -139,7 +141,7 @@
     film.play().catch(sync);
   }
   // The button is there only while there is a film to play.
-  film.addEventListener('loadeddata', () => { toggle.hidden = false; });
+  film.addEventListener('loadedmetadata', () => { toggle.hidden = false; });
   film.addEventListener('play', sync);
   film.addEventListener('pause', sync);
   film.addEventListener('canplay', () => { if (!stopped && visible && film.paused) play(); });

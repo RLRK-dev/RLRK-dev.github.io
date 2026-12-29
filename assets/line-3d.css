@@ -55,6 +55,9 @@
   .line-3d-ways {grid-column:1/-1;grid-row:1}
   .line-3d-ways button {flex:1}
 }
+@media (max-width:360px) {
+  .line-3d-ways {flex-direction:column}
+}
 @media (max-height:500px) {
   .line-3d:fullscreen {padding:6px}
   .line-3d:fullscreen .line-3d-stage {flex:none;height:calc(100vh - 160px);min-height:150px}

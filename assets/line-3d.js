@@ -7,16 +7,16 @@ const TEXT = {
     play: '再生', pause: '一時停止', loads: '空の筐体を搬入', returns: '製品を回収', place: '置き場', seek: '搬入・回収の再生位置',
     bigger: '拡大', smaller: '縮小', home: '視点を戻す', full: '全画面', window: '全画面を閉じる',
     canvas: '高電圧ジャンクションボックスの組立・配索ラインの3D。ドラッグか矢印キーで向きを変え、＋と−のキーで拡大・縮小できます。',
-    moves: { loads: ['台車の上で待機', '取り出す置き場へ移動', '手を下ろしてつかむ', '筐体を持ち上げる', '台車の上へ運ぶ', '台車の治具に載せる', '保持爪で押さえる', '手を開いて上がる', '組立の区画へ運ぶ'],
-      returns: ['組立の区画で待機', 'ストッカへ戻す', '手を下ろしてつかむ', '保持爪を開く', '位置決めピンから抜く', '元の置き場へ運ぶ', '受けに下ろす', '手を戻す'] },
+    moves: { loads: ['台車の上で待機', '取り出す置き場へ移動', 'グリッパーを下げてつかむ', '筐体を持ち上げる', '台車の上へ運ぶ', '台車の治具に載せる', '保持爪で押さえる', 'グリッパーを開いて引き上げる', '組立の区画へ運ぶ'],
+      returns: ['組立の区画で待機', 'ストッカへ戻す', 'グリッパーを下げてつかむ', '保持爪を開く', '位置決めピンから抜く', '元の置き場へ運ぶ', '受けに下ろす', 'グリッパーを元に戻す'] },
   },
   en: {
     views: { all: 'Whole line', stock: 'Stocker', asm: 'Assembly', route: 'Cable routing', bus: 'Busbar mounting' },
     play: 'Play', pause: 'Pause', loads: 'Bring in an empty housing', returns: 'Return a product', place: 'Position', seek: 'Time in the stocker motion',
     bigger: 'Zoom in', smaller: 'Zoom out', home: 'Reset the view', full: 'Full screen', window: 'Exit full screen',
     canvas: '3D view of the assembly and routing line for high-voltage junction boxes. Drag or use the arrow keys to turn it, and the plus and minus keys to zoom.',
-    moves: { loads: ['Waiting above the carriage', 'Moving to the chosen position', 'Lowering the hand and gripping', 'Lifting the housing', 'Moving it over the carriage', 'Setting it on the carriage fixture', 'Clamping it with the hold-down jaws', 'Opening the hand and rising', 'Carrying it to the assembly area'],
-      returns: ['Waiting in the assembly area', 'Coming back to the stocker', 'Lowering the hand and gripping', 'Opening the hold-down jaws', 'Lifting it off the locating pins', 'Carrying it to its position', 'Lowering it onto the supports', 'Returning the hand'] },
+    moves: { loads: ['Waiting above the carriage', 'Moving to the chosen position', 'Lowering the gripper and grasping', 'Lifting the housing', 'Moving it over the carriage', 'Setting it on the carriage fixture', 'Clamping it with the hold-down jaws', 'Opening the gripper and raising it', 'Carrying it to the assembly area'],
+      returns: ['Waiting in the assembly area', 'Coming back to the stocker', 'Lowering the gripper and grasping', 'Opening the hold-down jaws', 'Lifting it off the locating pins', 'Carrying it to its position', 'Lowering it onto the supports', 'Returning the gripper'] },
   },
 };
 // centre, width and height to show, turn, tilt
