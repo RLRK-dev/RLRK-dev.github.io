@@ -14,20 +14,20 @@
           </span>
           <span>柏の葉</span>
         </a><button class="menu-button" id="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span aria-hidden="true"></span></button><nav class="site-nav" id="site-nav" aria-label="メインナビゲーション"><a href="/">ホーム</a><a href="/vision/">ビジョン</a><a href="/technology/" aria-current="page">技術</a><a href="/cases/">事例</a><a href="/services/">サービス</a><a class="info-contact" role="link" aria-disabled="true">お問い合わせ（準備中）</a><a href="/en/technology/" lang="en" hreflang="en">English</a></nav></div></header><main id="main">
-<div class="lead"><span class="blue-label" lang="en">TECHNOLOGY</span><h1>ロボット制御の仕組み</h1><p>ロボットは、部品をつかむ前に、位置や向きに合わせてアームの動きを補正します。つかんだ後は、部品が安定していれば持ち上げます。ずれがあれば、つかみ直せるかを判断します。ここでは、動作の補正と次の動作の選択について説明します。</p></div>
-<nav class="way" aria-label="ページ内の目次"><a href="#gqarl">動作の補正</a><a href="#wmso">次の動作の選択</a></nav>
-<section id="gqarl" class="section-row"><div><h2>動作を学び、補正する</h2><p>見本から学んだ基本動作を、部品の状態に合わせて補正する技術を研究開発しています。この技術を「<strong>GQARL</strong>」と呼んでいます。</p></div><div><h3>模倣学習で基本動作を学ぶ</h3>
- <p>ロボットや部品の状態と、そのときに見本として示した動作を組にして学習します。学習したモデルは、現在の状態をもとに、ロボットアームやグリッパーの基本動作を出力します。</p>
- <h3>強化学習で補正量を学ぶ</h3>
- <p>例えば、部品を安定してつかめたかどうかを点数（報酬）で評価します。より高い報酬が得られるように、基本動作に加える補正量を学習します。こうした手法を残差強化学習と呼びます。</p>
- <p class="result">動作指令 ＝ 基本動作 ＋ <span class="keep">上限を設けた補正量</span></p>
- <p class="minor">補正量の上限だけで実機の安全性を判断することはできません。</p>
+<div class="lead"><span class="blue-label" lang="en">TECHNOLOGY</span><h1 data-ph="73">ロボット制御の仕組み</h1><p data-ph="636334436737734865332366">ロボットは、部品をつかむ前に、位置や向きに合わせてアームの動きを補正します。つかんだ後は、部品が安定していれば持ち上げます。ずれがあれば、つかみ直せるかを判断します。ここでは、動作の補正と次の動作の選択について説明します。</p></div>
+<nav class="way" aria-label="ページ内の目次"><a href="#gqarl" data-ph="32">動作の補正</a><a href="#wmso" data-ph="232">次の動作の選択</a></nav>
+<section id="gqarl" class="section-row"><div><h2 data-ph="334">動作を学び、補正する</h2><p data-ph="4933443a2387">見本から学んだ基本動作を、部品の状態に合わせて補正する技術を研究開発しています。この技術を「<strong>GQARL</strong>」と呼んでいます。</p></div><div><h3 data-ph="552">模倣学習で基本動作を学ぶ</h3>
+ <p data-ph="5342353346453348656">ロボットや部品の状態と、そのときに見本として示した動作を組にして学習します。学習したモデルは、現在の状態をもとに、ロボットアームやグリッパーの基本動作を出力します。</p>
+ <h3 data-ph="542">強化学習で補正量を学ぶ</h3>
+ <p data-ph="439425643853464375">例えば、部品を安定してつかめたかどうかを点数（報酬）で評価します。より高い報酬が得られるように、基本動作に加える補正量を学習します。こうした手法を残差強化学習と呼びます。</p>
+ <p class="result" data-ph="414136">動作指令 ＝ 基本動作 ＋ <span class="keep">上限を設けた補正量</span></p>
+ <p class="minor" data-ph="4534436">補正量の上限だけで実機の安全性を判断することはできません。</p>
  </div></section>
-<section id="wmso" class="section-row"><div><h2>次の動作を選ぶ</h2><p>作業の進み具合に応じて次の動作を選び、複数の動作をつなぐ技術を研究開発しています。この技術を「<strong>WMSO</strong>」と呼んでいます。</p></div><div><h3>各動作を始める条件と終える条件</h3>
- <p>部品をつかむ、持ち上げる、運ぶといった動作の単位を「スキル」と呼びます。各スキルについて、実行を始められる状態と、完了と判断する状態を定めます。</p>
- <h3>部品をつかんだ後の判断</h3>
- <p>部品を安定してつかめた場合は、持ち上げる動作に進みます。ずれがある場合は、現在の部品の位置と向き、グリッパーの状態をもとに、つかみ直しに必要な条件が整っているかを判定します。</p>
- <p>私たちは、途中からやり直せる場合と、作業を止めて人が確認すべき場合を分ける条件も研究しています。</p></div></section>
+<section id="wmso" class="section-row"><div><h2 data-ph="232">次の動作を選ぶ</h2><p data-ph="3532333333a2377">作業の進み具合に応じて次の動作を選び、複数の動作をつなぐ技術を研究開発しています。この技術を「<strong>WMSO</strong>」と呼んでいます。</p></div><div><h3 data-ph="43332">各動作を始める条件と終える条件</h3>
+ <p data-ph="3466336593543435">部品をつかむ、持ち上げる、運ぶといった動作の単位を「スキル」と呼びます。各スキルについて、実行を始められる状態と、完了と判断する状態を定めます。</p>
+ <h3 data-ph="362">部品をつかんだ後の判断</h3>
+ <p data-ph="384535324333363463376">部品を安定してつかめた場合は、持ち上げる動作に進みます。ずれがある場合は、現在の部品の位置と向き、グリッパーの状態をもとに、つかみ直しに必要な条件が整っているかを判定します。</p>
+ <p data-ph="5943328338">私たちは、途中からやり直せる場合と、作業を止めて人が確認すべき場合を分ける条件も研究しています。</p></div></section>
 
-<nav class="endlinks" aria-label="関連ページ"><a class="rlr-link" href="/cases/">研究事例を見る →</a><a class="rlr-link" href="/services/">提供範囲を見る →</a></nav>
+<nav class="endlinks" aria-label="関連ページ"><a class="rlr-link" href="/cases/" data-ph="53">研究事例を見る →</a><a class="rlr-link" href="/services/" data-ph="53">提供範囲を見る →</a></nav><script>if(!CSS.supports('word-break','auto-phrase'))for(const e of document.querySelectorAll('#main [data-ph]')){const p=[...e.dataset.ph].map(c=>parseInt(c,36)),w=document.createTreeWalker(e,4),t=[],s=/\S/g;let n,i=0,k=0;while(n=w.nextNode())if(!n.parentNode.closest('svg,button,script,style'))t.push(n);if(t.reduce((a,n)=>a+(n.data.match(s)||[]).length,0)!==p.reduce((a,b)=>a+b))continue;for(n of t)n.data=n.data.replace(s,c=>++i===p[k]&&k<p.length-1?(i=0,k++,c+'\u200b'):c);if(getComputedStyle(e).overflowWrap==='normal')e.style.overflowWrap='anywhere';e.style.wordBreak='keep-all';for(const b of[e,e.parentNode,...e.querySelectorAll('*')])if(getComputedStyle(b).textWrapStyle==='pretty')b.style.textWrapStyle='auto'}</script>
 </main><section class="closing closing--footer" aria-label="サイト情報"><div class="shell"><footer class="site-footer"><p class="footer-wordmark">RLR 柏の葉</p><div class="footer-details"><nav class="footer-page-links" aria-label="サイト案内"><a href="/">ホーム</a><a href="/vision/">ビジョン</a><a href="/technology/" aria-current="page">技術</a><a href="/cases/">事例</a><a href="/services/">サービス</a></nav><div class="footer-meta">© 2026 RLR 柏の葉</div></div></footer></div></section><script id="common-header-js">(()=>{const b=document.getElementById("menu-button"),n=document.getElementById("site-nav");if(!b||!n)return;const t=document.documentElement.lang==="ja"?["メニューを開く","メニューを閉じる"]:["Open menu","Close menu"];const set=o=>{n.classList.toggle("is-open",o);b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",t[+o])};b.addEventListener("click",()=>set(b.getAttribute("aria-expanded")!=="true"));n.addEventListener("click",e=>{if(e.target.closest("a[href]"))set(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&b.getAttribute("aria-expanded")==="true"){set(false);b.focus()}})})()</script><script id="common-header-focus-js">(()=>{const h=document.getElementById("site-header"),b=document.getElementById("menu-button");if(!h||!b)return;const t=()=>h.classList.toggle("is-tall",h.firstElementChild.offsetHeight>(matchMedia("(max-width:980px)").matches?72:84));t();if("ResizeObserver"in window)new ResizeObserver(t).observe(h);document.addEventListener("focusin",e=>{if(b.getAttribute("aria-expanded")==="true"&&!h.contains(e.target))b.click()})})()</script></body></html>
