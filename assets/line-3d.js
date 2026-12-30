@@ -1,32 +1,147 @@
-// Interactive view of the production line for high-voltage junction boxes. Loaded only after its button is pressed.
+// The production line for high-voltage junction boxes, played through from loading to return. Loaded only after its button is pressed.
 // Drawn with the CPU on a 2D canvas: it also works where the browser has no hardware 3D.
 // Lengths in mm, z up.
 const TEXT = {
   ja: {
-    views: { all: 'ライン全体', stock: 'ストッカ', asm: '組立', route: '配索', bus: 'バスバーの取付け' },
-    play: '再生', pause: '一時停止', loads: '空の筐体を搬入', returns: '製品を回収', place: '置き場', seek: '搬入・回収の再生位置',
+    views: { all: 'ライン全体', stock: 'ストッカ', asm: '組立', route: '配索' },
+    steps: ['搬入', '組立', '配索 前半', 'バスバー取付け', '配索 後半', '接続・検査', '回収'],
+    on: '再生', again: 'もう一度再生', pause: '一時停止', seek: '全工程の再生位置', list: '工程', area: '見る範囲', cart: '台車',
     bigger: '拡大', smaller: '縮小', home: '視点を戻す', full: '全画面', window: '全画面を閉じる',
     canvas: '高電圧ジャンクションボックスの組立・配索ラインの3D。ドラッグか矢印キーで向きを変え、＋と−のキーで拡大・縮小できます。',
-    moves: { loads: ['台車の上で待機', '取り出す置き場へ移動', 'グリッパーを下げてつかむ', '筐体を持ち上げる', '台車の上へ運ぶ', '台車の治具に載せる', '保持爪で押さえる', 'グリッパーを開いて引き上げる', '組立の区画へ運ぶ'],
-      returns: ['組立の区画で待機', 'ストッカへ戻す', 'グリッパーを下げてつかむ', '保持爪を開く', '位置決めピンから抜く', '元の置き場へ運ぶ', '受けに下ろす', 'グリッパーを元に戻す'] },
   },
   en: {
-    views: { all: 'Whole line', stock: 'Stocker', asm: 'Assembly', route: 'Cable routing', bus: 'Busbar mounting' },
-    play: 'Play', pause: 'Pause', loads: 'Bring in an empty housing', returns: 'Return a product', place: 'Position', seek: 'Time in the stocker motion',
+    views: { all: 'Whole line', stock: 'Stocker', asm: 'Assembly', route: 'Cable routing' },
+    steps: ['Loading', 'Assembly', 'Routing, part 1', 'Busbars', 'Routing, part 2', 'Connection, inspection', 'Return'],
+    on: 'Play', again: 'Play again', pause: 'Pause', seek: 'Time in the playback', list: 'Processes', area: 'Part of the line to show', cart: 'Carriage',
     bigger: 'Zoom in', smaller: 'Zoom out', home: 'Reset the view', full: 'Full screen', window: 'Exit full screen',
     canvas: '3D view of the assembly and routing line for high-voltage junction boxes. Drag or use the arrow keys to turn it, and the plus and minus keys to zoom.',
-    moves: { loads: ['Waiting above the carriage', 'Moving to the chosen position', 'Lowering the gripper and grasping', 'Lifting the housing', 'Moving it over the carriage', 'Setting it on the carriage fixture', 'Clamping it with the hold-down jaws', 'Opening the gripper and raising it', 'Carrying it to the assembly area'],
-      returns: ['Waiting in the assembly area', 'Coming back to the stocker', 'Lowering the gripper and grasping', 'Opening the hold-down jaws', 'Lifting it off the locating pins', 'Carrying it to its position', 'Lowering it onto the supports', 'Returning the gripper'] },
   },
 };
+// process, seconds shown, what moves (a number: that recording of the data; else the stocker, from and to in its own time), captions
+const STORY = [
+  [0, 1.6, ['loads', 0, 0], '組立・配索ラインの全体', 'The whole assembly and routing line'],
+  [0, 6.5, ['loads', 0, 8.33], 'ストッカから空の筐体を取り出す', 'Taking an empty housing out of the stocker'],
+  [0, 2.4, ['loads', 8.33, 10.1], '筐体を台車に下ろす', 'Setting the housing on the carriage'],
+  [0, 1.4, ['loads', 10.1, 11.2], '台車の押さえで筐体の縁を留める', 'Clamping the housing to the carriage by its edges'],
+  [0, 2.4, ['loads', 11.2, 13.82], 'グリッパーを開いて引き上げる', 'Opening the gripper and raising it'],
+  [1, 3.8, 0, 'ヒューズ付きのパネルを取り出す', 'Picking up the panel with the fuses'],
+  [1, 16, 1, 'ケーブルを1組ずつ、5組取り付ける', 'Attaching five sets of cables, one set at a time'],
+  [1, 3.2, 2, 'ケーブルを付けたパネルを移す', 'Moving the panel and its cables'],
+  [1, 5.4, 3, '下板に1つ目の抵抗器を置く', 'Placing the first resistor on the base plate'],
+  [1, 5.8, 4, '2つ目の抵抗器を置く', 'Placing the second resistor'],
+  [1, 5.8, 5, '主接触器を置く', 'Placing the main contactor'],
+  [1, 5.6, 6, 'リレーの台座を奥側に置く', 'Placing the rear relay holder'],
+  [1, 5.6, 7, 'リレーの台座を手前側に置く', 'Placing the front relay holder'],
+  [1, 6.4, 8, '奥側の台座にリレーを載せる', 'Setting a relay on the rear holder'],
+  [1, 7.6, 9, '手前側の台座にリレーを載せる', 'Setting a relay on the front holder'],
+  [1, 3.4, 10, '下板のねじの位置4か所に工具を合わせる', 'Aligning the tool with four screw positions on the base plate'],
+  [1, 3.7, 11, 'ケーブル付きのパネルを支える', 'Supporting the panel and its cables'],
+  [1, 4.7, 12, '中央の治具を横へ移す', 'Moving the centre fixture aside'],
+  [1, 4.6, 13, '下板を運び、パネルに合わせる', 'Bringing the base plate to the panel'],
+  [1, 4.8, 14, 'アームが部品を支える間に、台車が筐体を運ぶ', 'The carriage brings the housing while the arms hold the parts'],
+  [1, 3.4, 15, '筐体を組立の位置へ送り込む', 'Feeding the housing into the assembly position'],
+  [1, 4.8, 16, 'パネルを支えたまま、下板を引き出す', 'Pulling out the base plate while the panel is held'],
+  [1, 1.9, 17, '下板を元の台に戻す', 'Setting the base plate back on its stand'],
+  [1, 1.2, 18, 'グリッパーを開いて下板を離す', 'Opening the gripper to release the base plate'],
+  [1, 3.6, 19, 'アームを待機の位置へ戻す', 'Returning the arm to its waiting position'],
+  [1, 1.8, 20, 'コネクタの取付けへ移る', 'Moving on to the connectors'],
+  [1, 9.5, 21, '1個目と2個目のコネクタを取り付ける', 'Fitting the first and second connectors'],
+  [1, 2.3, 22, '3個目のコネクタを持ち上げる', 'Lifting the third connector'],
+  [1, 6.6, 23, '3個目を筐体に通し、外側で受け取って差し込む', 'Passing the third connector out and inserting it from outside'],
+  [1, 3.2, 24, 'ケーブルの端を手前の治具に預ける', 'Resting the cable ends on the front fixture'],
+  [1, 4.8, 25, '4個目のコネクタをカバーに通して差し込む', 'Passing the fourth connector through its cover and inserting it'],
+  [1, 3.2, 26, '手前の治具にケーブルを留める', 'Securing the cables on the front fixture'],
+  [1, 4.5, 27, '5個目のコネクタを合わせ、端子を治具に預ける', 'Aligning the fifth connector and resting its terminals on a fixture'],
+  [1, 2.4, 28, 'パネルを持ち直す', 'Changing the grip on the panel'],
+  [1, 1.7, 29, 'パネルの下の治具を引き抜く', 'Pulling out the fixture below the panel'],
+  [1, 2.2, 30, 'ケーブルの端子を手前へ逃がす', 'Moving the terminals out of the way'],
+  [1, 2.7, 31, 'ヒューズ付きのパネルを筐体へ下ろす', 'Lowering the panel with the fuses into the housing'],
+  [1, 2.7, 32, '端子を左の治具に預ける', 'Resting the terminals on the left fixture'],
+  [1, 3.1, 33, 'グリッパーを開いて離れる', 'Opening the gripper and moving back'],
+  [1, 3.2, 34, 'ケーブルを付けた筐体を台車へ引き戻す', 'Drawing the housing and its cables back onto the carriage'],
+  [1, 7.4, 35, 'ストッカの前を通り、配索の区画へ運ぶ', 'Carrying the housing past the stocker to the routing area'],
+  [1, 3.3, 36, '配索の作業位置へ送り出す', 'Feeding the housing into the routing position'],
+  [2, 3.3, 37, 'ケーブルを角の治具から外す', 'Taking a cable off the corner fixture'],
+  [2, 3.5, 38, '一方のアームで支え、もう一方で持ち替える', 'One arm holds the cable while the other changes its grip'],
+  [2, 3.2, 39, 'ケーブルを別の治具に移す', 'Moving the cable to another fixture'],
+  [2, 4.6, 40, 'アームを角の治具から離し、次の配索に備える', 'Moving an arm away from the corner fixture, ready for routing'],
+  [2, 2.2, 41, '後半に配索するケーブルの端を整える準備', 'Preparing to position the cable ends for part 2'],
+  [2, 2.2, 42, '角の治具を下げ、アームの通り道を空ける', 'Lowering the corner fixture to clear the way for an arm'],
+  [2, 6.4, 43, '後半に配索するケーブルの端を1本ずつ整える', 'Positioning the cable ends for part 2, one at a time'],
+  [2, 6.4, 44, '後半に配索するケーブルの端を1本ずつ整える', 'Positioning the cable ends for part 2, one at a time'],
+  [2, 6.4, 45, '後半に配索するケーブルの端を1本ずつ整える', 'Positioning the cable ends for part 2, one at a time'],
+  [2, 5.4, 46, '残りの2本をまっすぐに立てる', 'Setting the remaining two upright'],
+  [2, 1.5, 47, '後半に配索する5本の端を整えた状態', 'The five cable ends for part 2, in position'],
+  [2, 4.3, 48, '1本目のケーブルを配索する', 'Routing the first cable'],
+  [2, 3, 49, '2本目のケーブルを根元から配索する', 'Routing the second cable from its base'],
+  [2, 1.2, 50, 'アームをケーブルの先端へ移す', 'Moving an arm to the end of the cable'],
+  [2, 3, 51, '2本目のケーブルの先端を置く', 'Placing the end of the second cable'],
+  [2, 3.3, 52, '3本目のケーブルを配索する', 'Routing the third cable'],
+  [2, 4.6, 53, '4本目のケーブルを配索する', 'Routing the fourth cable'],
+  [2, 3.3, 54, '5本目のケーブルを配索する', 'Routing the fifth cable'],
+  [3, 2.1, 55, 'バスバーを運ぶ前に、配索のアームを退避させる', 'Moving the routing arm out of the way of the busbars'],
+  [3, 3.6, 56, 'ケーブルを押さえ、バスバーの通り道を空ける', 'Holding the cables aside to clear the way for the busbars'],
+  [3, 6.5, 57, '1枚目のバスバーを取り、筐体へ運ぶ', 'Bringing the first busbar to the housing'],
+  [3, .8, 58, '1枚目のバスバーを筐体の上で持つ', 'Holding the first busbar above the housing'],
+  [3, 2.1, 59, '1枚目のバスバーを下ろす', 'Lowering the first busbar'],
+  [3, 6, 60, '1枚目を支え、工具をねじの位置に合わせる', 'Holding the first busbar and aligning the tool with its screws'],
+  [3, 2.2, 61, 'グリッパーを開いて離れる', 'Opening the gripper and moving back'],
+  [3, 2.7, 62, 'アームを供給台へ戻す', 'Returning the arm to the supply stand'],
+  [3, 5.6, 63, '2枚目のバスバーを取り、筐体へ運ぶ', 'Bringing the second busbar to the housing'],
+  [3, .8, 64, '2枚目のバスバーを筐体の上で持つ', 'Holding the second busbar above the housing'],
+  [3, 2.1, 65, '2枚目のバスバーを下ろす', 'Lowering the second busbar'],
+  [3, 3.8, 66, '2枚目を支え、工具をねじの位置に合わせる', 'Holding the second busbar and aligning the tool with its screws'],
+  [3, 2.2, 67, 'グリッパーを開いて離れる', 'Opening the gripper and moving back'],
+  [3, 7.1, 68, 'アームを遠ざけ、残るねじの位置に工具を合わせる', 'Moving the arm clear and the tool to the remaining screws'],
+  [3, 5.6, 69, '3枚目のバスバーを取り、筐体へ運ぶ', 'Bringing the third busbar to the housing'],
+  [3, .8, 70, '3枚目のバスバーを筐体の上で持つ', 'Holding the third busbar above the housing'],
+  [3, 2.1, 71, '3枚目のバスバーを下ろす', 'Lowering the third busbar'],
+  [3, 3.8, 72, '3枚目を支え、工具をねじの手前まで近づける', 'Holding the third busbar and bringing the tool near its screws'],
+  [3, 2.2, 73, 'グリッパーを開いて離れる', 'Opening the gripper and moving back'],
+  [3, 9.4, 74, 'アームを遠ざけ、残るねじの位置に工具を合わせる', 'Moving the arm clear and the tool to the remaining screws'],
+  [3, 5.6, 75, '4枚目のバスバーを取り、筐体へ運ぶ', 'Bringing the fourth busbar to the housing'],
+  [3, .8, 76, '4枚目のバスバーを筐体の上で持つ', 'Holding the fourth busbar above the housing'],
+  [3, 2.1, 77, '4枚目のバスバーを下ろす', 'Lowering the fourth busbar'],
+  [3, 3.8, 78, '4枚目を支え、工具をねじの手前まで近づける', 'Holding the fourth busbar and bringing the tool near its screws'],
+  [3, 2.2, 79, 'グリッパーを開いて離れる', 'Opening the gripper and moving back'],
+  [3, 9.4, 80, 'アームを遠ざけ、残るねじの位置に工具を合わせる', 'Moving the arm clear and the tool to the remaining screws'],
+  [3, 2.1, 81, 'ケーブルの押さえを引き上げる', 'Raising the supports that held the cables aside'],
+  [3, 2.1, 82, '配索のアームを待機の位置へ戻す', 'Returning the routing arm to its waiting position'],
+  [3, 2.2, 83, 'バスバー4枚を取り付けた状態', 'The four busbars in place'],
+  [4, 3.5, 83, '後半のケーブルの配索へ移る', 'Moving on to the cables for part 2'],
+  [4, 5.6, 84, '残る2本のうち、1本を取付け位置へ運ぶ', 'Bringing one of the last two cables into position'],
+  [4, 4.8, 85, '最後の1本を取付け位置へ運ぶ', 'Bringing the last cable into position'],
+  [4, 7.2, 86, '1本目のケーブルの端子をねじで留める', 'Fastening the terminal of the first cable with a screw'],
+  [4, 6.3, 87, '2本目のケーブルの端子をねじで留める', 'Fastening the terminal of the second cable with a screw'],
+  [4, 7.5, 88, '3本目のケーブルの端子をねじで留める', 'Fastening the terminal of the third cable with a screw'],
+  [4, 6.4, 89, '4本目のケーブルの端子をねじで留める', 'Fastening the terminal of the fourth cable with a screw'],
+  [4, 6.4, 90, '5本目のケーブルの端子をねじで留める', 'Fastening the terminal of the fifth cable with a screw'],
+  [5, 6.6, 91, '抵抗器の上へアームを運ぶ', 'Moving an arm over the resistors'],
+  [5, 5.2, 92, 'リレーの端子の上へ移る', 'Moving the arm over the relay terminals'],
+  [5, 3.4, 93, '低電圧コネクタの位置にアームを合わせる', 'Aligning the arm with the low-voltage connector'],
+  [5, 8.7, 94, 'ケーブルを整える位置を順に回る', 'Moving the arm to each position for arranging the cables'],
+  [5, 2.8, 95, '筐体を動かさずに検査する', 'Inspection without moving the housing'],
+  [6, 3.2, 96, '製品を台車へ引き戻す', 'Drawing the product back onto the carriage'],
+  [6, 4.8, 97, 'ストッカの受渡し位置へ運ぶ', 'Carrying the product to the stocker'],
+  [6, 2.4, ['returns', 9.4, 11.82], 'グリッパーを下ろして製品をつかむ', 'Lowering the gripper and grasping the product'],
+  [6, 1.6, ['returns', 11.82, 13.26], 'グリッパーで支えたまま、台車の押さえを外す', 'Releasing the clamps while the gripper holds the product'],
+  [6, 2.2, ['returns', 13.26, 14.83], '台車から製品を持ち上げる', 'Lifting the product off the carriage'],
+  [6, 3.5, ['returns', 14.83, 18.38], '製品をストッカに下ろす', 'Lowering the product into the stocker'],
+  [6, 3.5, ['returns', 18.38, 23.12], 'グリッパーを開き、次の搬入に備える', 'Opening the gripper, ready for the next housing'],
+  [6, 1.7, ['returns', 23.12, 23.12], '製品をストッカに戻し終える', 'The product is back in the stocker'],
+];
 // centre, width and height to show, turn, tilt
 const VIEWS = {
-  all: [[960, 520, 900], 12700, 5200, -.23, .6], stock: [[-3560, 850, 1330], 4900, 4500, -.51, .49], asm: [[60, 520, 860], 4900, 3500, -.3, .62],
-  route: [[3560, 2160, 880], 2700, 2350, -.41, .62], bus: [[5480, -120, 760], 2900, 2300, -.3, .52],
+  all: [[-510, 640, 1110], 11250, 5100, -.17, .67], stock: [[40, 850, 1330], 4900, 4500, -.51, .81],
+  asm: [[-3950, 670, 780], 3900, 2820, .15, 1], route: [[3560, -710, 830], 2700, 1800, .6, .95],
 };
-const LABELS = { stock: [-3600, 720, 2660], asm: [30, 550, 1750], route: [3600, 2000, 1560], bus: [5770, 0, 1530] };
+const LABELS = { stock: [0, 1000, 2780], asm: [-3400, 660, 1750], route: [3600, -450, 1600] };
+// where the work is done in each area: the zoom buttons keep this place in the picture
+const WORK = { stock: [0, 300, 1100], asm: [-3400, 550, 839], route: [3600, -450, 840] };
 // floor of each area: centre and half size
-const FLOORS = [[-3600, 900, 1690, 1950], [50, 565, 2085, 2690], [3510, 2300, 1290, 960], [4610, -110, 2390, 1450]];
+const FLOORS = [[0, 810, 1630, 2040], [-4080, 944, 1820, 2390], [3550, -485, 1240, 1280]];
+const SLOT = 12;                                                  // the place in the stocker that is served
+const ORANGE = [235, 125, 28];
 const ICON = {
   play: 'M7 4v16l13-8z', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', plus: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z', minus: 'M5 11h14v2H5z',
   home: 'M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z', full: 'M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z',
@@ -142,16 +257,47 @@ function painter(canvas) {
   };
 }
 
+// One line of JSON, then columns of whole numbers (seven bits a byte, sign in the lowest bit); neighbours are stored as differences.
+async function load(url) {
+  const answer = await fetch(url);
+  if (!answer.ok) throw new Error('line-3d ' + answer.status);
+  const bytes = new Uint8Array(await new Response(answer.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  let at = bytes.indexOf(10) + 1;
+  const data = JSON.parse(new TextDecoder().decode(bytes.subarray(0, at)));
+  const number = () => {
+    let v = 0, shift = 0, b;
+    do { if (at >= bytes.length || shift > 28) throw new Error('line-3d data'); b = bytes[at++]; v |= (b & 127) << shift; shift += 7; } while (b & 128);
+    return v >>> 1 ^ -(v & 1);
+  };
+  const column = n => Array.from({ length: n }, number), last = new Map();
+  const placed = data.inst.filter(a => a[0] >= 0).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < 14; i++) for (const a of placed) a[i] = number();
+  for (const a of data.inst) if (a[0] === -1) a[3] = column(a[3]);
+  for (const s of data.meshes) s.forEach((n, i) => { s[i] = column(n); });
+  if (at !== bytes.length) throw new Error('line-3d data');
+  for (const a of data.inst) if (a[0] >= 0) {
+    const key = a[0] + ',' + a[1], b = last.get(key);
+    if (b) for (let i = 2; i < 14; i++) a[i] += b[i];
+    last.set(key, a);
+  }
+  for (const { frames } of data.clips) for (let j = 1; j < frames.length; j++) frames[j].forEach((v, i, f) => { if (i < frames[j - 1].length) f[i] = v + frames[j - 1][i]; });
+  return data;
+}
+
 export async function open(figure) {
   const lang = document.documentElement.lang === 'en' ? 'en' : 'ja', words = TEXT[lang], stage = figure.querySelector('.line-3d-stage');
-  const answer = await fetch(figure.dataset.modelSrc);
-  if (!answer.ok) throw new Error('line-3d ' + answer.status);
-  const data = await answer.json();
+  const data = await load(figure.dataset.modelSrc);
+  let total = 0;
+  const story = STORY.map(([group, seconds, what, ja, en]) => {
+    const clip = data.clips[what], shot = { group, seconds, clip, what, start: total, title: lang === 'en' ? en : ja };
+    total = Math.round((total + seconds) * 100) / 100;
+    return shot;
+  });
   const colours = data.colours.map(c => [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16))), shapes = data.meshes.map(unpackShape), bodies = new Map();
   const centre = (s, m) => [0, 1, 2].map(i => s.centre[0] * m[i] + s.centre[1] * m[i + 4] + s.centre[2] * m[i + 8] + m[i + 12]);
   function part([shape, colour, ...p]) {
     const s = shapes[shape], m = STILL.slice();
-    p.forEach((v, i) => { m[4 * (i % 4) + Math.floor(i / 4)] = v / (i % 4 === 3 ? 100 : 100000); });
+    p.forEach((v, i) => { m[4 * (i % 4) + Math.floor(i / 4)] = v / (i % 4 === 3 ? 10 : 10000); });
     return { s, m, c: centre(s, m), colour: colours[colour] };
   }
   function piece([round, colour, x, y, z, w, d, h, ...angles]) {
@@ -161,56 +307,96 @@ export async function open(figure) {
     return { s: bodies.get(key), m: [B * C, B * g, -f, 0, e * f * C - A * g, e * f * g + A * C, e * B, 0, A * f * C + e * g, A * f * g - e * C, A * B, 0, x, y, z, 1], c: [x, y, z], colour: colours[colour] };
   }
   const line = ([colour, radius, pts]) => { const s = cable(radius, pts); return { s, m: STILL, c: s.centre, colour: colours[colour] }; };
-  const fixed = [...data.static.map(part), ...data.bodies.map(piece), ...data.wires.map(line)], moving = {};
-  for (const [name, g] of Object.entries(data.moving)) moving[name] = [...g.items.map(part), ...g.bodies.map(b => ({ ...piece(b), fromFloor: true })), ...g.wires.map(line)];
+  // a part is made ready when it is first drawn; of the cables only the latest are kept
+  const ready = [], cables = new Map();
+  function get(j) {
+    if (ready[j]) return ready[j];
+    const a = data.inst[j];
+    if (a[0] !== -1) return ready[j] = a[0] < 0 ? piece(a.slice(1)) : part(a);
+    if (!cables.has(j)) { if (cables.size >= 160) cables.delete(cables.keys().next().value); cables.set(j, line(a.slice(1))); }
+    return cables.get(j);
+  }
+  const moving = Object.entries(data.moving).map(([name, g]) => [name, [...g.items.map(part), ...g.bodies.map(piece), ...g.wires.map(line)]]);
   const shell = part(data.shell), chain = [body(0, [47, 200, 44]), body(0, [47, 150, 44])], link = [[64, 87, 103], [38, 59, 74]];
 
-  // ---- controls
+  // ---- controls: one button plays the whole line, the slider goes to any moment
   const make = (tag, name, html = '') => { const e = document.createElement(tag); if (name) e.className = name; e.innerHTML = html; return e; };
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const button = (parent, name, html, press, title) => { const b = make('button', name, html); b.type = 'button'; if (title) { b.title = title; b.setAttribute('aria-label', title); } b.onclick = press; parent.append(b); return b; };
   const floor = make('canvas'), screen = make('canvas', 'line-3d-canvas'), labels = make('div', 'line-3d-labels'), tools = make('div', 'line-3d-tools'), tabs = make('div', 'line-3d-views'), bar = make('div', 'line-3d-bar');
-  floor.setAttribute('aria-hidden', 'true'); labels.setAttribute('aria-hidden', 'true'); screen.tabIndex = 0; screen.setAttribute('role', 'application'); screen.setAttribute('aria-label', words.canvas); tabs.setAttribute('role', 'group');
+  floor.setAttribute('aria-hidden', 'true'); labels.setAttribute('aria-hidden', 'true'); screen.tabIndex = 0; screen.setAttribute('role', 'application'); screen.setAttribute('aria-label', words.canvas); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', words.area);
   const view = { X: 0, Y: 0, Z: 0, eye: [0, 0, 0] }, paint = painter(screen), pointers = new Map();
-  let area = 'all', extent = [1, 1], turn = 0, tilt = 0, zoom = 1, scale = 1, W = 0, H = 0, place = 12, way = 'loads', time = 0, playing = false, last = 0, asked = 0, drawn = '', rough = false, settle = 0, fine = 2, slow = 0;
+  let area = 'all', extent = [1, 1], turn = 0, tilt = 0, zoom = 1, scale = 1, own = false, W = 0, H = 0, playing = false, last = 0, asked = 0, drawn = '', rough = false, settle = 0;
+  let time = 0, at = -1, shot = story[0], frame = 0, place = null, fixed = [];
   const tabOf = Object.fromEntries(Object.entries(words.views).map(([k, name]) => [k, button(tabs, '', name, () => look(k))]));
   button(tools, '', icon(ICON.plus), () => closer(1.35), words.bigger); button(tools, '', icon(ICON.minus), () => closer(1 / 1.35), words.smaller); button(tools, '', icon(ICON.home), () => look(area), words.home);
   const full = document.fullscreenEnabled ? button(tools, '', icon(ICON.full), () => document.fullscreenElement ? document.exitFullscreen() : figure.requestFullscreen(), words.full) : null;
-  const run = button(bar, 'line-3d-play', '', () => playing ? stop() : go()), ways = make('div', 'line-3d-ways');
-  bar.append(ways);
-  const wayOf = Object.fromEntries(['loads', 'returns'].map(k => [k, button(ways, '', words[k], () => { way = k; time = 0; go(); })]));
-  const pick = make('label', 'line-3d-place', `<span>${words.place}</span>`), select = make('select');
-  data.slots.forEach((_, i) => select.add(new Option(i + 1, i))); select.value = place; select.onchange = () => { place = +select.value; time = 0; go(); }; pick.append(select);
-  const caption = make('p', 'line-3d-caption'), seek = make('input'); caption.setAttribute('aria-live', 'off');
-  Object.assign(seek, { type: 'range', min: 0, max: 1000, value: 0, step: 1 }); seek.setAttribute('aria-label', words.seek); seek.oninput = () => { stop(); time = length() * seek.value / 1000; ask(); };
-  bar.append(pick, caption, seek);
-  stage.append(floor, screen, labels, tools); figure.querySelector('.line-3d-panel').append(tabs, bar);
-  const labelOf = Object.fromEntries(Object.keys(LABELS).map(k => { const e = make('span', '', words.views[k]); labels.append(e); return [k, e]; }));
+  const steps = make('ol', 'line-3d-steps'), stepOf = words.steps.map((name, i) => {
+    const e = make('li'); steps.append(e);
+    return button(e, '', `<b>${i + 1}</b><span>${name}</span>`, () => { time = story.find(s => s.group === i).start; last = 0; ask(); });
+  });
+  steps.setAttribute('aria-label', words.list);
+  const run = button(bar, 'line-3d-play', '', () => playing ? stop() : go()), caption = make('p', 'line-3d-caption'), clock = make('span', 'line-3d-clock'), seek = make('input');
+  caption.setAttribute('aria-live', 'off'); caption.innerHTML = '<span class="line-3d-step"></span><span class="line-3d-title"></span>';
+  Object.assign(seek, { type: 'range', min: 0, max: Math.round(total * 10), value: 0, step: 1 }); seek.setAttribute('aria-label', words.seek);
+  seek.oninput = () => { time = Math.min(total, seek.value / 10); last = 0; ask(); };
+  seek.onkeydown = e => {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+    if (by) { e.preventDefault(); time = bound(time + by, 0, total); last = 0; ask(); }
+  };
+  bar.append(caption, clock, seek);
+  stage.append(floor, screen, labels, tools); figure.querySelector('.line-3d-panel').append(steps, bar, tabs);
+  const label = (k, name) => { const e = make('span', k, name); labels.append(e); return e; };
+  const labelOf = Object.fromEntries(Object.keys(LABELS).map(k => [k, label('', words.views[k])])), cart = label('line-3d-cart', words.cart);
 
-  // ---- motion of the stocker
-  const route = () => data[way][place], length = () => route().slice(-1)[0][3];
-  function now() {
-    const r = route(); const i = Math.max(0, lastOf(r, s => s[2] <= time + 1e-8));
-    const [p, q, from, to] = r[i], u = to > from ? bound((time - from) / (to - from), 0, 1) : 1, e = u ** 3 * (10 + u * (6 * u - 15));
-    return [i, p.map((v, k) => v + e * (q[k] - v))];
+  // ---- the playback
+  const areaOf = [ 'stock', 'asm', 'route', 'route', 'route', 'route', 'stock' ];
+  function moment() {
+    const n = Math.max(0, lastOf(story, s => s.start <= time + 1e-8));
+    if (n !== at) {
+      at = n; shot = story[n];
+      if (shot.clip) shot.fixed ??= [...data.sets[shot.clip.set], ...shot.clip.fixed];
+      const goal = shot.clip && shot.clip.focus;
+      fixed = (shot.fixed || (shot.what[0] === 'loads' ? data.before : data.after)).map(j => goal && goal.includes(data.inst[j][0]) ? { ...get(j), colour: ORANGE } : get(j));
+    }
+    const u = bound((time - shot.start) / shot.seconds, 0, 1), travel = shot.clip && shot.clip.travel;
+    place = travel ? travel.from.map((v, k) => v + u ** 3 * (10 + u * (6 * u - 15)) * (travel.to[k] - v)) : null;
+    if (shot.clip) frame = Math.min(shot.clip.frames.length - 1, Math.floor(u * shot.clip.frames.length));
+    return u;
   }
-  function go() { if (time >= length() - 1e-6) time = 0; if (!playing) { playing = true; last = 0; requestAnimationFrame(tick); } ask(); }
+  function stocker(u) {                                           // where the parts of the stocker are
+    if (shot.clip) return data.loads[0][0];
+    const [way, from, to] = shot.what, t = from + (to - from) * u, r = data[way], [p, q, t0, t1] = r[Math.max(0, lastOf(r, s => s[2] <= t + 1e-8))];
+    const v = t1 > t0 ? bound((t - t0) / (t1 - t0), 0, 1) : 1, e = v ** 3 * (10 + v * (6 * v - 15));
+    return p.map((x, k) => x + e * (q[k] - x));
+  }
+  function go() { if (time >= total) time = 0; if (!playing) { playing = true; last = 0; requestAnimationFrame(tick); } ask(); }
   function stop() { playing = false; ask(); }
   function tick(t) {
     if (!playing || !figure.isConnected) return;
-    if (last) time += Math.min(.2, (t - last) / 1000);
-    last = t; if (time >= length()) { time = length(); playing = false; }
-    const begin = performance.now(), before = drawn; draw();
-    // the motion is drawn finely too, unless this computer is too slow for it
-    if (fine > 1 && drawn === before) { slow = performance.now() - begin > 24 ? slow + 1 : 0; if (slow > 3) fine = 1; }
+    if (last) time += Math.min(.2, Math.max(0, (t - last) / 1000));
+    last = t; if (time >= total) { time = total; playing = false; }
+    draw();
     if (playing) requestAnimationFrame(tick);
   }
 
   // ---- view
-  function look(k) { area = k; const [c, w, h, a, b] = VIEWS[k]; view.eye = c.slice(); extent = [w, h]; turn = a; tilt = b; zoom = 1; ask(); }
-  function closer(f, px = W / 2, py = H / 2) {
-    const z = bound(zoom * f, .6, 7), move = (1 - zoom / z) / scale;
-    view.eye = view.eye.map((v, i) => v + move * ((px - W / 2) * view.X[i] - (py - H / 2) * view.Y[i])); zoom = z; moved();
+  function look(k) { area = k; const [c, w, h, a, b] = VIEWS[k]; view.eye = c.slice(); extent = [w, h]; turn = a; tilt = b; zoom = 1; own = false; ask(); }
+  const shift = (x, y) => { own = true; view.eye = view.eye.map((v, i) => v + (y * view.Y[i] - x * view.X[i]) / scale); moved(); };
+  function closer(f, px, py) {                                    // the place under the pointer or between the fingers stays where it is
+    const z = bound(zoom * f, .6, 7), r = zoom / z, first = VIEWS[area][0], gone = q => Math.max(0, 1 - q ** -1.5);
+    if (px === undefined && !own && z < zoom) {                   // smaller: back on the way to the first view
+      const k = gone(z) / (gone(zoom) || 1); view.eye = view.eye.map((v, i) => first[i] + k * (v - first[i]));
+    } else {
+      let part = 1 - r;
+      if (px === undefined) {                                     // buttons and keys: the place of work comes nearer to the middle, or the middle stays
+        const at = spot(area !== 'all' ? WORK[area] : place || WORK[areaOf[shot.group]]);
+        if (own || z < 1.01 || at[0] < 0 || at[0] > W || at[1] < 0 || at[1] > H) [px, py] = [W / 2, H / 2];
+        else { [px, py] = at; part = 1 - r ** 1.5; }
+      } else own = true;                                          // the visitor has chosen a place; the view buttons begin again
+      view.eye = view.eye.map((v, i) => v + part / scale * ((px - W / 2) * view.X[i] - (py - H / 2) * view.Y[i]));
+    }
+    zoom = z; scale /= r; moved();
   }
   const rotate = (x, y) => { turn -= x; tilt = bound(tilt + y, .06, 1.5); moved(); };
   const ask = () => { if (!asked) asked = requestAnimationFrame(draw); };
@@ -235,11 +421,12 @@ export async function open(figure) {
   }
   function draw() {
     cancelAnimationFrame(asked); asked = 0; W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
-    const plain = rough || playing && fine < 2, ratio = Math.min(plain ? 1 : 2, Math.sqrt((plain ? 1.1e6 : 3.2e6) / (W * H))), w = Math.round(W * ratio), h = Math.round(H * ratio);
+    const step = moment();
+    const plain = rough || playing, ratio = Math.min(plain ? 1 : 2, Math.sqrt((plain ? 1.1e6 : 3.2e6) / (W * H))), w = Math.round(W * ratio), h = Math.round(H * ratio);
     if (screen.width !== w || screen.height !== h) { screen.width = w; screen.height = h; }
     const c = Math.cos(turn), s = Math.sin(turn), r = Math.cos(tilt), u = Math.sin(tilt);
     view.X = [c, s, 0]; view.Y = [-s * u, c * u, r]; view.Z = [s * r, -c * r, u]; scale = zoom * Math.min(.93 * W / extent[0], .9 * H / extent[1]);
-    const k = scale * ratio, key = [w, h, W, H, scale, turn, tilt, view.eye, place].join();
+    const k = scale * ratio, key = [w, h, W, H, scale, turn, tilt, view.eye, shot.clip ? shot.what : shot.what[0]].join();
     const put = ({ s: q, m, c: p, colour }, d) => {
       const x = p[0] + (d ? d[0] : 0) - view.eye[0], y = p[1] + (d ? d[1] : 0) - view.eye[1], z = p[2] + (d ? d[2] : 0) - view.eye[2];
       if (Math.abs(x * c + y * s) > W / 2 / scale + q.radius || Math.abs(x * view.Y[0] + y * view.Y[1] + z * r) > H / 2 / scale + q.radius || q.radius * k < .7) return;
@@ -249,54 +436,71 @@ export async function open(figure) {
     paint.start(view, k, w / 2, h / 2);
     if (drawn === key) paint.back(); else {
       paint.clear(); ground(ratio); for (const q of fixed) put(q);
-      data.slots.forEach((p, i) => { if (i !== place) put(shell, p); });
+      data.slots.forEach((p, i) => { if (i !== SLOT) put(shell, p); });
       paint.keep(); drawn = key;
     }
-    const [step, p] = now(), [x, y, z, hx, hy, hz, px, opening, slide, lift] = p, back = way === 'returns';
-    const at = { gantryX: [hx, 0, 0], gantryXY: [hx, hy, 0], gantryZ: [hx, hy, hz], hand: [hx, hy, hz], 'hand-': [hx - opening, hy, hz], 'hand+': [hx + opening, hy, hz], slideC1: [px - slide, 0, 0], slideC2: [px + slide, 0, 0], toeC1: [px - slide, 0, lift], toeC2: [px + slide, 0, lift] };
-    for (const [name, list] of Object.entries(moving)) {
-      if (name === (back ? 'productIn' : 'productOut')) continue;
-      const d = name.startsWith('product') ? [x, y, z] : at[name] || [px, 0, name === 'pallet' ? 800 : 0];
-      for (const q of list) put(q, name === 'pallet' && q.fromFloor ? [px, 0, 0] : d);
+    if (shot.clip) for (const j of shot.clip.frames[frame]) put(get(j), shot.clip.at);
+    if (place) {                                                  // the carriage with what it carries
+      const [x, y, z] = place, low = Math.min(y - 23, -28), high = Math.max(y + 17, 116), parts = data.cart;
+      for (const j of parts.base) put(get(j), [x, 0, 0]);
+      put(piece([0, parts.colour, x + 206, (low + high) / 2, 407, 80, high - low, 58, 0, 0, 0]));
+      for (const j of parts.post) put(get(j), [x, y, 0]);
+      for (const j of parts.tray) put(get(j), [x, y, z - 839]);
+      for (const j of shot.clip.travel.items) put(get(j), place);
     }
-    if (k > .048) {                                               // energy chains: a loop of constant length for each axis
-      const loop = (o, ax, span, tip, rad, shape, rot) => {
-        const arc = rad * Math.PI, bend = (span + 236 + tip) / 2, total = bend - span / 2 + arc + bend - tip, n = Math.ceil(total / 49), e = total / n, a = bend - span / 2;
-        const place = v => v < a ? [span / 2 + v, 0] : v < a + arc ? [bend + rad * Math.sin((v - a) / rad), rad * (1 - Math.cos((v - a) / rad))] : [bend - (v - a - arc), 2 * rad];
-        for (let i = 0; i < n; i++) {
-          const [q, l] = place(i * e), [b, f] = place((i + 1) * e), v = o.slice(); v[ax] += (q + b) / 2; v[ax === 2 ? 0 : 2] += (l + f) / 2;
-          const m = piece([0, 0, ...v, 1, 1, 1, ...rot(-Math.atan2(f - l, b - q) * 180 / Math.PI)]);
-          put({ s: shape, m: m.m, c: v, colour: link[i % 4 ? 1 : 0] });
-        }
-      };
-      loop([-4712, 2671, 2379], 0, 1800, hx + 4500, 200, chain[0], d => [0, d, 0]); loop([hx - 449, 43, 2653], 1, 1600, hy + 100, 200, chain[0], d => [0, d, 90]); loop([hx + 145, hy, 1482], 2, 1600, hz + 326, 150, chain[1], d => [0, -90 - d, 0]);
+    const [x, y, z, hx, hy, hz, , opening, slide, lift] = stocker(step), back = !shot.clip && shot.what[0] === 'returns';
+    if (!shot.clip) for (const jaw of data.jaws) for (const j of jaw.items) put(get(j), [jaw.side * slide, 0, jaw.lift ? lift : 0]);
+    const where = { gantryX: [hx, 0, 0], gantryXY: [hx, hy, 0], gantryZ: [hx, hy, hz], hand: [hx, hy, hz], 'hand-': [hx - opening, hy, hz], 'hand+': [hx + opening, hy, hz], productIn: [x, y, z], productOut: [x, y, z] };
+    for (const [name, list] of moving) {
+      if (name.startsWith('product') && (shot.clip || name === (back ? 'productIn' : 'productOut'))) continue;
+      for (const q of list) put(q, where[name]);
     }
-    paint.show(); state(step);
+    // energy chains: a loop of constant length for each axis
+    const loop = (o, ax, span, tip, rad, shape, rot) => {
+      const arc = rad * Math.PI, bend = (span + 236 + tip) / 2, sum = bend - span / 2 + arc + bend - tip, n = Math.ceil(sum / 49), e = sum / n, a = bend - span / 2;
+      const spotOf = v => v < a ? [span / 2 + v, 0] : v < a + arc ? [bend + rad * Math.sin((v - a) / rad), rad * (1 - Math.cos((v - a) / rad))] : [bend - (v - a - arc), 2 * rad];
+      for (let i = 0; i < n; i++) {
+        const [q, l] = spotOf(i * e), [b, f] = spotOf((i + 1) * e), v = o.slice(); v[ax] += (q + b) / 2; v[ax === 2 ? 0 : 2] += (l + f) / 2;
+        const m = piece([0, 0, ...v, 1, 1, 1, ...rot(-Math.atan2(f - l, b - q) * 180 / Math.PI)]);
+        put({ s: shape, m: m.m, c: v, colour: link[i % 4 ? 1 : 0] });
+      }
+    };
+    loop([-1112, 2671, 2379], 0, 1800, hx + 900, 200, chain[0], d => [0, d, 0]); loop([hx - 449, 43, 2653], 1, 1600, hy + 100, 200, chain[0], d => [0, d, 90]); loop([hx + 145, hy, 1482], 2, 1600, hz + 326, 150, chain[1], d => [0, -90 - d, 0]);
+    paint.show(); state();
   }
   let shown = '';
-  function state(step) {
+  const minutes = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  function state() {
     const set = [];
-    for (const [k, b] of Object.entries(labelOf)) {
-      const at = spot(LABELS[k]), hide = area !== 'all' || at[0] < 0 || at[0] > W || at[1] < 30 || at[1] > H - 12;
-      b.hidden = hide; if (hide) continue;
+    const settleAt = (b, p, hide) => {
+      const [px, py] = spot(p);
+      hide = hide || px < 0 || px > W || py < 30 || py > H - 12;
+      b.hidden = hide; if (hide) return;
       const half = b.offsetWidth / 2 + 4, high = b.offsetHeight + 3;   // each name stays whole, clear of the buttons and of the other names
-      let y = at[1], x = bound(at[0], half, W - half);
+      let y = py, x = bound(px, half, W - half);
       if (y - high < tools.offsetTop + tools.offsetHeight && x + half > tools.offsetLeft) {
         if (tools.offsetWidth > tools.offsetHeight) y = tools.offsetTop + tools.offsetHeight + high; else x = tools.offsetLeft - half;
       }
       for (const [u, v, w] of set) if (Math.abs(x - u) < half + w - 4 && Math.abs(y - v) < high) y = v + (y < v ? -high : high);
       // no room after turning the view: leave this name out
-      if (y - high + 3 < tools.offsetTop + tools.offsetHeight && x + half - 4 > tools.offsetLeft || y > H - 4 || set.some(([u, v, w]) => Math.abs(x - u) < half + w - 8 && Math.abs(y - v) < high - 3)) { b.hidden = true; continue; }
+      if (y - high + 3 < tools.offsetTop + tools.offsetHeight && x + half - 4 > tools.offsetLeft || y > H - 4 || set.some(([u, v, w]) => Math.abs(x - u) < half + w - 8 && Math.abs(y - v) < high - 3)) { b.hidden = true; return; }
       set.push([x, y, half]);
       b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
-    }
-    seek.value = Math.round(1000 * time / length()); seek.style.setProperty('--played', seek.value / 10 + '%');
-    const phase = lastOf(data.heads[way], i => i <= step) + 1, text = words.moves[way][phase], mark = [area, way, playing, text].join();
-    if (mark === shown) return;
-    shown = mark; caption.textContent = text; seek.setAttribute('aria-valuetext', text);
+    };
+    for (const [k, b] of Object.entries(labelOf)) settleAt(b, LABELS[k], area !== 'all');
+    settleAt(cart, place ? [place[0], place[1], place[2] + 230] : [0, 0, 0], !place);
+    const ended = time >= total, title = shot.title;
+    seek.value = Math.round(10 * time); seek.style.setProperty('--played', 100 * time / total + '%');
+    clock.textContent = minutes(time) + ' / ' + minutes(total); seek.setAttribute('aria-valuetext', clock.textContent + ' ' + words.steps[shot.group] + ' ' + title);
+    const mode = playing ? 'pause' : ended ? 'again' : 'on', now = [area, at, mode].join();
+    if (now === shown) return;
+    shown = now;
+    caption.firstChild.textContent = words.steps[shot.group]; caption.lastChild.textContent = title;
+    stepOf.forEach((e, i) => { if (i === shot.group) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); });
+    for (const [k, b] of Object.entries(labelOf)) b.classList.toggle('at-work', !place && k === areaOf[shot.group]);
+    cart.classList.toggle('at-work', !!place);
     for (const [k, b] of Object.entries(tabOf)) b.setAttribute('aria-pressed', k === area);
-    for (const [k, b] of Object.entries(wayOf)) b.setAttribute('aria-pressed', k === way);
-    run.innerHTML = icon(playing ? ICON.pause : ICON.play); run.title = playing ? words.pause : words.play; run.setAttribute('aria-label', run.title);
+    run.innerHTML = icon(playing ? ICON.pause : ICON.play) + `<span>${words[mode]}</span>`; run.title = words[mode]; run.setAttribute('aria-label', words[mode]);
   }
 
   // ---- pointer and keys. The page keeps scrolling with the wheel and with a finger moving up or down.
@@ -304,8 +508,11 @@ export async function open(figure) {
   screen.onpointermove = e => {
     const old = pointers.get(e.pointerId); if (!old) return;
     const x = e.clientX - old[0], y = e.clientY - old[1];
-    if (pointers.size > 1) { const o = [...pointers].find(q => q[0] !== e.pointerId)[1], d = Math.hypot(o[0] - old[0], o[1] - old[1]); if (d > 4) closer(Math.hypot(o[0] - e.clientX, o[1] - e.clientY) / d); }
-    else if (e.buttons === 2 || e.shiftKey) { view.eye = view.eye.map((v, i) => v + (y * view.Y[i] - x * view.X[i]) / scale); moved(); }
+    if (pointers.size > 1) {                                      // two fingers move the picture and change its size
+      const o = [...pointers].find(q => q[0] !== e.pointerId)[1], d = Math.hypot(o[0] - old[0], o[1] - old[1]), box = screen.getBoundingClientRect();
+      shift(x / 2, y / 2);
+      if (d > 4) closer(Math.hypot(o[0] - e.clientX, o[1] - e.clientY) / d, (o[0] + e.clientX) / 2 - box.left, (o[1] + e.clientY) / 2 - box.top);
+    } else if (e.buttons === 2 || e.shiftKey) shift(x, y);
     else rotate(x * .007, e.pointerType === 'touch' && !document.fullscreenElement ? 0 : y * .007);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
   };
@@ -319,8 +526,7 @@ export async function open(figure) {
   document.addEventListener('fullscreenchange', () => { if (full) { full.title = document.fullscreenElement ? words.window : words.full; full.setAttribute('aria-label', full.title); } });
   new ResizeObserver(ask).observe(stage);
   new IntersectionObserver(([e]) => { if (!e.isIntersecting && playing) stop(); }).observe(stage);
-  look('all'); draw();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) go();
-  figure.line3d = { look, closer, go, stop, seek: t => { stop(); time = t; draw(); }, draw, state: () => ({ area, way, place, time, length: length(), playing, turn, tilt, zoom, step: now()[0], pixels: [screen.width, screen.height] }) };
-  return screen;
+  look('all'); draw(); go();                                     // the button that was pressed says play
+  figure.line3d = { look, closer, go, stop, spot, seek: t => { stop(); time = bound(t, 0, total); draw(); }, draw, story, state: () => ({ area, time, total, playing, turn, tilt, zoom, shot: at, group: shot.group, frame, place, pixels: [screen.width, screen.height] }) };
+  return run;
 }
