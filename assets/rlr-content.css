@@ -267,6 +267,11 @@ html[lang=en] .detail .terms>div{grid-template-columns:8.5em minmax(0,1fr)}
  .line-3d-open{display:none}
  .detail .steps summary::after{content:none}
  .detail :is(.product,.study-notes section,.terms>div,figure){break-inside:avoid}
+ .detail main :is(h2,h3,h4,summary){break-after:avoid}
+}
+@media print and (orientation:portrait){
+ .detail .section-row{display:block}
+ .detail .section-row>div+div{margin-top:24px}
 }
 /* Tool names stay on one line; a name that stands alone may use the whole column. */
 .common-tools .tool-name{white-space:nowrap;overflow-wrap:normal}

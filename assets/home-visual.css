@@ -54,6 +54,10 @@ html[lang=ja] #purpose #purpose-title{word-break:keep-all}
 }
 @media print{
  .home-offer .offer-list>li{break-inside:avoid}
+ #core .core-head{break-inside:avoid;break-after:avoid}
+ :is(.home-offer h2,.home-offer .offer-lead,#tools #tools-title){break-after:avoid}
+ #tools summary{break-after:avoid}
+ #tools .tools-entry{break-inside:avoid}
  #tools details::details-content{content-visibility:visible}
  #tools summary::after{display:none}
  html body #site-header{position:static}
@@ -68,4 +72,8 @@ html[lang=ja] #purpose #purpose-title{word-break:keep-all}
  #top .hero-film-content{padding-block:32px}
  #top .hero-film-copy .hero-title,#top .hero-film-copy .hero-title .hero-line{white-space:normal;overflow-wrap:break-word}
  #top .hero-film-copy .hero-title{min-width:min-content}
+}
+@media print and (orientation:landscape){
+ #tools .tools-list{display:flex;flex-wrap:wrap}
+ #tools .tools-entry{flex:0 0 48%}
 }
