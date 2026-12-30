@@ -6,7 +6,7 @@
 #top .hero-title{word-break:keep-all}
 #introduction h2{font:700 clamp(25px,2.4vw,35px)/1.5 var(--sans);letter-spacing:.01em;margin:0 0 22px;color:var(--ink)}
 #introduction .hero-copy{max-width:none}
-#introduction .hero-lead{max-width:39em;word-break:normal}
+#introduction .hero-lead{max-width:39em}
 #introduction .hero-lead-part{display:block}
 #introduction .hero-lead-part+.hero-lead-part{margin-top:.85em}
 #introduction .home-vision-link{display:flex;flex-wrap:wrap;gap:8px 30px;margin:24px 0 0}
@@ -105,7 +105,6 @@ body .footer-details{flex-wrap:wrap}
 #core .core-group--skill .core-card{padding-bottom:0}
 #core .core-group p,#purpose .purpose-copy p,.home-offer p{line-break:strict}
 #core .core-group p{text-wrap:pretty}
-html[lang=ja] #core :is(.core-group p,.core-intro){word-break:auto-phrase}
 @media(min-width:731px) and (max-width:1120px){#top .hero-film-copy{max-width:46vw}}
 @media(max-width:760px){#core .core-group--skill .core-card{padding-bottom:18px}}
 /* Pages reached from the home page */
@@ -219,12 +218,18 @@ body .site-footer .footer-meta{font:400 13px/1.7 var(--sans);letter-spacing:0;te
 /* No last line with a single letter; phrases that stay on one line */
 #main :is(p,dd,li,figcaption){text-wrap:pretty}
 .keep{display:inline-block}
+.nb{white-space:nowrap}
+/* Japanese running text: end a line between phrases where the browser can */
+:where(html[lang=ja] main) :is(p,dd,li,.hero-actions a,.case-link){word-break:auto-phrase}
+html[lang=ja] main :is(.way a,.rlr-link,.read,h1,h2,h3){word-break:auto-phrase}
 #main :is(h2,h3,h4,dt,summary){text-wrap:balance}
 #main figcaption{word-break:auto-phrase}
 /* Where the page stops for an address inside it */
 #main :is(.line-3d,.core-card h4,.study-notes section,.study-more)[id],#main .core-card h4[id]{scroll-margin-top:24px}
 #tools .tools-group summary{word-break:auto-phrase}
 @media(min-width:761px) and (max-width:840px){.detail .section-row h2{font-size:21px}}
+/* Larger letters: the column of the heading grows to its longest word instead of cutting the word */
+@media(min-width:761px){.detail .section-row{grid-template-columns:minmax(min-content,1fr) minmax(0,1.65fr)}#main .section-row>div:first-child>h2{overflow-wrap:break-word}}
 /* Room between the film and the tools */
 #core{padding-bottom:clamp(40px,5vw,72px)}
 /* The two services stand side by side; the rows of both keep the same height. */
@@ -294,8 +299,6 @@ html[lang=en] .detail .terms>div{grid-template-columns:8.5em minmax(0,1fr)}
 /* Larger letters (text enlarged in the browser): lines may break where they would otherwise run out of the page. */
 #main :is(h1:not(.hero-title),h2,h3,h4,summary,.footer-wordmark){overflow-wrap:anywhere}
 @media(max-width:730px){#top :is(.hero-title,.hero-line){white-space:normal;overflow-wrap:anywhere}}
-@media(min-width:731px){#top .hero-title wbr{display:none}}
-@media(min-width:981px){#top .case-link{max-width:46vw}}
 @media(max-width:760px){.rlr-contents>div{display:flex;flex-wrap:wrap}.rlr-contents a{flex:1 0 25%;min-width:max-content}}
 html body #site-header .nav-shell{flex-wrap:wrap}
 @media(max-width:980px){html body #site-header .nav-shell{column-gap:12px}html body #site-header .menu-button{margin-left:auto}}
@@ -307,3 +310,83 @@ html body #site-header .nav-shell{flex-wrap:wrap}
 html body #site-header.is-tall{position:relative}
 html:has(#site-header.is-tall){--mast:0px}
 @media(min-width:981px){html body #site-header .site-nav{flex-wrap:wrap}}
+/* Services: the two services side by side; the same six rows stand at the same height. */
+.services :is(#contents,#completion-criteria,.choice){scroll-margin-top:18px}
+.services .lead{padding-bottom:22px}
+.services .way{gap:0 clamp(14px,2vw,30px);margin-bottom:28px}
+.services .way a{display:inline-block;max-width:100%;line-height:1.6;overflow-wrap:anywhere}
+.services .choices{container:choices/inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(27px,4vw,62px)}
+.services .choice{border-top:3px solid var(--sky);min-width:0}
+.services .choice h2{padding:17px 0 20px;font-size:clamp(20px,1.75vw,27px);line-height:1.52;letter-spacing:0}
+.services .choice-items{margin:0;padding:0}
+.services .choice-items>div{display:grid;grid-template-columns:minmax(min-content,23%) minmax(0,1fr);gap:4px 15px;padding:14px 0;border-top:1px solid var(--rule);align-content:start;line-height:1.75}
+.services .choice-items dt{font-weight:700;color:var(--ink);font-size:15px}
+.services .choice-items dd{margin:0;color:var(--ink-soft);font-size:clamp(16px,1.1vw,18px);text-wrap:pretty}
+.services .choice-items>div:nth-child(5) dt{color:var(--link)}
+.services .choice-items>div:first-child dd{color:var(--ink);font-weight:650}
+.services .agreement{margin:18px 0 clamp(32px,4vw,52px);padding:18px clamp(18px,2.3vw,34px);border-inline-start:3px solid var(--sky);background:var(--mist)}
+.services .agreement p{max-width:65em;line-height:1.8}
+.services .agreement strong{color:var(--link)}
+.services .agreement p+p{margin-top:9px}
+.services .to-contents{display:inline-block;margin-top:19px;padding:6px 0;font-size:15px;color:var(--link);font-weight:650;text-underline-offset:4px;text-decoration-color:#81bada}
+.services :is(.section-row>div,.steps,.steps li,.terms dt,.terms dd,.choice-items dd){min-width:0;overflow-wrap:anywhere}
+.services .choice-items dt{min-width:0;overflow-wrap:break-word}
+.services .steps summary{gap:12px}
+.services #deliverables .minor{margin-top:18px}
+@supports(grid-template-rows:subgrid){
+ @media(min-width:761px){
+  .services .choice{display:grid;grid-row:span 7;grid-template-rows:subgrid}
+  .services .choice-items{display:grid;grid-row:span 6;grid-template-rows:subgrid}
+ }
+}
+/* names of the rows above the text where the block is narrow or the letters are enlarged (61.5em = a page of 1100 px at the usual size) */
+@container choices (max-width:61.5em){
+ .services .choice-items>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .services .choice-items dt{color:var(--link)}
+}
+@media(max-width:760px){
+ .services .choices{grid-template-columns:minmax(0,1fr);row-gap:26px}
+ .services .choice h2{padding:15px 0 16px}
+ .services .choice-items>div{padding:11px 0;gap:2px}
+ .services .lead{padding-bottom:14px}
+ .services .way{margin-bottom:18px}
+ .services .way a{font-size:15px}
+ .services .agreement{margin-top:12px}
+ .services .steps summary{gap:9px}
+}
+@media print{.services :is(.way,.to-contents){display:none}.services .choice-items>div{break-inside:avoid}}
+/* Sample deliverables */
+.sample-docs{min-width:0;max-width:100%;margin:24px 0 0;border-block:1px solid var(--rule);overflow-wrap:anywhere;scroll-margin-top:18px}
+.sample-docs>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;cursor:pointer;list-style:none;color:var(--link);font:700 clamp(16px,1.24vw,19px)/1.55 var(--sans)}
+.sample-docs>summary::-webkit-details-marker{display:none}
+.sample-docs>summary>span{min-width:0}
+.sample-docs>summary::after{content:"+";font:400 28px/1 Arial,sans-serif;flex:none}
+.sample-docs[open]>summary::after{content:"−"}
+.sample-docs>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.sample-docs .sample-body{padding:6px 0 20px;line-height:1.75}
+.sample-docs .sample-part{margin-top:26px}
+.sample-docs .sample-part h3{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px;margin:0 0 12px;font-size:clamp(17px,1.28vw,20px);line-height:1.5}
+.sample-docs h3 span{color:var(--link);font-variant-numeric:tabular-nums;font-weight:600}
+.sample-docs dl{margin:12px 0 0;padding:0}
+.sample-docs dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--rule);font-size:clamp(15px,1.1vw,17px)}
+.sample-docs dt{font-weight:700;color:var(--ink);word-break:auto-phrase}
+.sample-docs dd{margin:0;color:var(--ink-soft)}
+.sample-docs .sample-record dd span{display:block;margin-top:6px;color:var(--ink-soft)}
+.sample-docs .sample-body{container:sample-body / inline-size}
+@container sample-body (min-width:33em){.sample-docs dl>div{grid-template-columns:minmax(0,1fr) minmax(0,2.75fr)}}
+@media print{.sample-docs>summary::after{content:none}.sample-docs dl>div{break-inside:avoid}}
+/* Home: the label of the film stays clear of the headline and the buttons, also when the letters are enlarged. */
+@media(min-width:1121px){#top .case-link{max-width:44vw}html[lang=en] #top .case-link{max-width:42vw}}
+/* one line at the usual size (14 px); narrower as the letters grow */
+@media(min-width:731px) and (max-width:1120px){html body #top a.case-link{max-width:calc(39vw + max(0px,(21px - 1em)*24))}}
+@media(max-width:730px){#top .case-link{max-width:92%;overflow-wrap:anywhere}}
+#main #core{scroll-margin-top:12px}
+/* Tool names: as many as fit in a row; a long name may break when the letters are enlarged. */
+#tools.common-tools .tool-brands{display:flex;flex-wrap:wrap;gap:10px 16px}
+#tools.common-tools .tool-brands .tool-brand.name-only{min-width:0;max-width:100%;flex:1 0 auto}
+#tools.common-tools .tool-brand.name-only .tool-name{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+/* The English name in the header may break when the letters are enlarged. */
+@media(max-width:430px){
+ html[lang=en] body #site-header .brand{max-width:100%;min-width:0}
+ html[lang=en] body #site-header .brand>span:last-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}

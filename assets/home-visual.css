@@ -62,3 +62,22 @@ html[lang=ja] #purpose #purpose-title{word-break:keep-all}
  html body #top{background:white;min-height:0;height:auto}
  html body #top :is(.blue-label,.hero-title,.hero-line,.hero-tech-link){color:var(--ink);text-shadow:none}
 }
+/* Two buttons below the headline. The labels set where they go to two rows, also when the letters are enlarged. */
+#top .hero-actions{display:flex;flex-wrap:wrap;gap:12px;width:max-content;max-width:100%}
+#top .hero-actions a{flex:1 0 auto;max-width:100%;min-width:0;gap:clamp(10px,1.1vw,18px);padding:12px clamp(14px,1.3vw,23px);border:1px solid transparent;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+#top .hero-actions .hero-services-link{color:#fff;border-color:#c5dff1;background:#071c2ecf}
+#top .hero-actions .hero-services-link:hover{background:#d8efff;color:var(--ink)}
+#top .hero-actions span{flex:none}
+#top .hero-film-content,#top .hero-film-copy{min-width:0}
+#top .hero-film-copy{width:100%}
+@media(min-width:731px){
+ #top .hero-film-content{padding-block:32px}
+ #top .hero-film-copy .hero-title,#top .hero-film-copy .hero-title .hero-line{white-space:normal;overflow-wrap:break-word}
+ #top .hero-film-copy .hero-title{min-width:min-content}
+}
+@media(max-width:730px){#top .hero-actions{width:100%;gap:10px}}
+/* Beside the film: where both do not fit in one row, they stand one above the other in the width of the longer one. */
+@media(min-width:731px){#top .hero-actions a{flex:0 1 auto}}
+@media(min-width:731px) and (max-width:819px){#top .hero-actions{flex-direction:column}}
+@media(min-width:731px) and (max-width:1609px){html[lang=en] #top .hero-actions{flex-direction:column}}
+@media print{#top .hero-actions .hero-services-link{background:none;color:var(--ink);border-color:var(--rule)}}
