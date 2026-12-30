@@ -48,13 +48,12 @@ body :focus-visible {outline:3px solid var(--link);outline-offset:4px}
   font:700 clamp(12px,1.1vw,15px)/1.4 var(--sans);letter-spacing:.12em;
 }
 .blue-label::before {content:"";height:3px;width:34px;background:var(--sky)}
-.visual-hero .hero-tech-link,body .reading-actions .reading-button,body .case-library-contact a {
+body .reading-actions .reading-button,body .case-library-contact a {
   display:inline-flex;align-items:center;justify-content:center;gap:24px;background:var(--sky);color:var(--ink);
   border:0;padding:13px 24px;min-height:46px;font:700 clamp(15px,1.12vw,18px)/1.5 var(--sans);text-decoration:none;
   border-radius:3px;transition:background .16s,color .16s;
 }
-.visual-hero .hero-tech-link:hover,body .reading-actions .reading-button:hover,body .case-library-contact a:hover {background:#87c4eb;color:var(--ink)}
-.visual-hero .hero-tech-link span {font:400 22px/1 Arial}
+body .reading-actions .reading-button:hover,body .case-library-contact a:hover {background:#87c4eb;color:var(--ink)}
 main .cg-still {margin:0;color:var(--ink-soft);background:#fff}
 main .cg-still img {display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:1.7;border-radius:3px}
 main .cg-still figcaption,main .cg-credit {font:400 13px/1.7 var(--sans);color:var(--ink-soft);padding:7px 0 0}
@@ -64,7 +63,7 @@ main .cg-credit a {color:inherit;text-decoration:underline}
 
 /* Home */
 body .hero#introduction,body .section>.shell,body .common-tools,body .home-contact-action {width:var(--page);margin-inline:auto}
-body .hero#introduction {padding-block:var(--space);min-height:0;grid-template-columns:1.22fr 1fr;gap:6%}
+body .hero#introduction {display:block;padding-block:var(--space);min-height:0}
 #introduction::before,.purpose::before,.purpose::after,#core::before,#core .core-head::before,#core .core-head::after {display:none}
 #introduction .hero-lead {color:var(--ink-soft);border-color:var(--sky);border-left-width:3px;font-size:clamp(16px,1.24vw,19px);margin:0;line-height:1.95}
 #introduction .home-vision-link a,.home-contact-action .home-services-link {color:var(--link);font-weight:700}
@@ -75,7 +74,6 @@ body .hero#introduction {padding-block:var(--space);min-height:0;grid-template-c
 .signal-strip .signal-item::after {box-shadow:none;border-color:var(--ink)}
 body .section {padding-block:var(--space)}
 #purpose {background:#fff;color:var(--ink)}
-#purpose .shell {display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:6%}
 #purpose .purpose-grid,#purpose .purpose-bottom,#core .core-head {display:block;min-height:0;margin:0;padding:0;border:0}
 #purpose .purpose-model {width:100%;margin:0}
 #purpose .purpose-statement,#core #core-title,body .common-tools h2 {
@@ -221,13 +219,13 @@ html[lang=en] #site-header .brand {font-size:17px}
   #site-header .site-nav {gap:0}
   #site-header .site-nav a.info-contact {margin-top:8px}
   #introduction .hero-lead {font-size:16px;padding-left:16px}
-  #purpose .shell,.vision-feature,body .hero#introduction {gap:4%}
+  .vision-feature {gap:4%}
   #core .core-group {gap:28px}
   .technology-switch {row-gap:0}
 }
 @media(max-width:760px) {
   :root {--page:89.5%;--space:39px}
-  body .hero#introduction,#purpose .shell,.vision-feature,.case-list,.case-library .case-card,.common-tools .tools-list,#core .core-group-items {grid-template-columns:1fr;gap:24px}
+  .vision-feature,.case-list,.case-library .case-card,.common-tools .tools-list,#core .core-group-items {grid-template-columns:1fr;gap:24px}
   #introduction .hero-art {margin-inline:auto;width:min(100%,380px)}
   #core .core-group {gap:16px}
   #core .core-group--orchestration {grid-template-columns:1fr;grid-template-areas:"photo" "description" "items"}
