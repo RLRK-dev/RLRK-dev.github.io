@@ -45,46 +45,6 @@
   sync(); playback();
 })();
 
-// Without JS or in print the complete text and all technology links are available.
-(() => {
-  const nav = document.querySelector('.technology-switch');
-  if (!nav) return;
-  const tabs = [...nav.querySelectorAll('button')];
-  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
-  if (panels.some(p => !p)) return;
-  function show(index) {
-    tabs.forEach((tab,i) => {
-      tab.setAttribute('aria-selected', String(index === i));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
-    });
-  }
-  function followHash() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!target) return;
-    const index = panels.findIndex(panel => panel.contains(target));
-    if (index < 0) return;
-    show(index);
-    requestAnimationFrame(() => target.scrollIntoView({behavior:'instant'}));
-  }
-  tabs.forEach((tab,i) => {
-    panels[i].setAttribute('role','tabpanel');
-    panels[i].setAttribute('aria-labelledby',tab.id);
-    tab.addEventListener('click', () => show(i));
-    tab.addEventListener('keydown', event => {
-      const next = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      show(next);
-      tabs[next].focus();
-    });
-  });
-  show(0);
-  nav.hidden = false;
-  window.addEventListener('hashchange', followHash);
-  followHash();
-})();
-
 // Places that have moved, for addresses kept from earlier versions of this page.
 (() => {
   const base = document.documentElement.lang === 'ja' ? '/' : '/en/';

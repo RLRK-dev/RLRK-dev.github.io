@@ -66,8 +66,10 @@ html[lang=ja] #purpose #purpose-title{word-break:keep-all}
  html body #top .hero-film-content{padding-block:6px}
  #purpose #purpose-title{break-after:avoid}
  #purpose .cg-still{break-inside:avoid;break-before:avoid}
- #core .core-group{break-inside:avoid}
+ #core .core-part{break-inside:avoid}
 }
+/* On wide paper the vision, with its two links, fits on the first sheet. */
+@media print and (orientation:landscape){html body .hero#introduction{padding-block:20px}}
 /* A grid does not keep a heading with the first entry below it; a plain list does. */
 @media print and (orientation:portrait){
  #tools .tools-list,.home-offer .offer-list{display:block}

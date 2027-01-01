@@ -2,15 +2,12 @@
 /* Descriptive technical headings and shared reading paths. */
 .hero-title{font-size:clamp(28px,3.5vw,50px);line-height:1.4;letter-spacing:-.02em}.hero-line{white-space:normal}
 .purpose-statement,#core-title{font-size:clamp(32px,4.5vw,64px);line-height:1.4;letter-spacing:0}.closing-message h2{font-size:clamp(32px,4.5vw,64px);line-height:1.4;letter-spacing:0}
-.core-card--architecture{scroll-margin-top:110px}
 .purpose-bottom{grid-template-columns:minmax(0,1fr)}.purpose-copy{max-width:940px}
-a.core-card{text-decoration:none}a.core-card:focus-visible{outline:3px solid #56a0d3;outline-offset:6px}.core-card-link{display:block;margin-top:22px;font-size:13px;line-height:1.6;text-underline-offset:4px}.core-card:hover .core-card-link{text-decoration:underline}
 .core-intro{font-size:16px;line-height:1.9;max-width:780px;margin:24px 0 0;color:var(--ink-soft)}
 .purpose-copy .purpose-references{font-size:11px;line-height:1.8;overflow-wrap:anywhere}.purpose-references a{color:inherit;text-underline-offset:3px}
 .scope-summary{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:24px}.scope-summary p{margin:0;font-size:14px;line-height:1.9;color:var(--ink-soft)}.scope-summary a{color:inherit;white-space:nowrap;text-underline-offset:5px;font-size:15px}.scope-summary a:focus-visible{outline:3px solid #56a0d3;outline-offset:5px}
 html[lang="ja"] #core-title{font-size:clamp(20px,3.5vw,60px)}
 .core-title-line{white-space:nowrap}
-.core-card h3{font-size:clamp(25px,3vw,38px);line-height:1.5;overflow-wrap:anywhere}
 .site-nav{gap:clamp(14px,2vw,28px)}
 .language-only-header .menu-button{display:none}.language-only-header .site-nav{position:static;display:flex;opacity:1;pointer-events:auto;transform:none;padding:0;border:0;background:transparent}.language-only-header .site-nav a{padding:8px 0;border:0}
 .reading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:24px}

@@ -7,4 +7,4 @@ body:not(.report-dark) .site-header,
 body:not(.report-dark) .site-header.is-scrolled{background:#fff}
 body:not(.report-dark) .hero#introduction::before{background:#fff;mask-image:none;-webkit-mask-image:none}
 body:not(.report-dark) .core{background:#fff}
-body:not(.report-dark) :is(.core-card--vla,.case-card,.offering-card,.delivery-stage,.tools-entry){background:#fff}
+body:not(.report-dark) :is(.case-card,.offering-card,.delivery-stage,.tools-entry){background:#fff}
