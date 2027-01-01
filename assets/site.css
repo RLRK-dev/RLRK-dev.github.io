@@ -43,7 +43,7 @@ body :focus-visible {outline:3px solid var(--link);outline-offset:4px}
 #site-header .site-nav a.info-contact {background:var(--mist);border:1px solid var(--rule);padding:9px 17px;color:var(--ink-soft);border-radius:3px;cursor:default}
 #site-header .site-nav a.info-contact:hover {background:var(--mist);color:var(--ink-soft);box-shadow:none;text-decoration:none}
 #site-header .menu-button span,#site-header .menu-button span::before,#site-header .menu-button span::after {background:var(--ink)}
-.blue-label, .service-page>h1::before,.case-library>h1::before,#core .core-heading::before {
+.blue-label, .service-page>h1::before,.case-library>h1::before {
   display:flex;align-items:center;gap:12px;color:var(--link);
   font:700 clamp(12px,1.1vw,15px)/1.4 var(--sans);letter-spacing:.12em;
 }
@@ -85,7 +85,7 @@ html[lang=en] #purpose .purpose-statement em {white-space:normal}
 #purpose .purpose-copy p,#core .core-intro {font:400 clamp(16px,1.17vw,18px)/1.95 var(--sans);color:var(--ink-soft);margin:0 0 14px;max-width:1000px}
 #core {border-top:1px solid var(--rule);background:white;color:var(--ink);padding-bottom:0}
 #core .core-heading {max-width:none}
-#core .core-heading::before,.service-page>h1::before,.case-library>h1::before {
+.service-page>h1::before,.case-library>h1::before {
   content:"TECHNOLOGY";margin-bottom:14px;padding-left:46px;background:linear-gradient(var(--sky),var(--sky)) no-repeat left center/34px 3px;
 }
 #core #core-title .core-title-line {display:inline;color:inherit;white-space:normal}
