@@ -102,10 +102,9 @@ html[lang=en] #purpose .purpose-statement em {white-space:normal}
   align-items:center;gap:clamp(28px,4vw,60px);margin-top:36px;overflow:visible;
 }
 #core .core-group--skill {row-gap:clamp(20px,2.5vw,36px)}
-#core .core-group--orchestration {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"photo description" "items items"}
+#core .core-group--orchestration {grid-template-areas:"description"}
 #core .core-group,#core .core-card {min-height:0;padding:0;background:white;border:none;box-shadow:none;border-radius:0;color:var(--ink)}
 #core .core-group::before,#core .core-group::after,#core .core-card::before,#core .core-card::after {display:none}
-#core .cg-still {grid-area:photo}
 #core .core-group-head {display:block;grid-area:description;margin:0;max-width:100%;padding:0}
 #core .core-group-head::before {display:block;color:var(--link);font:700 15px/1.5 var(--sans);letter-spacing:.09em;margin-bottom:10px}
 #gqarl .core-group-head::before {content:"GQARL"}
@@ -117,7 +116,6 @@ html[lang=en] #purpose .purpose-statement em {white-space:normal}
 html[lang=en] #core .core-group h3 small {display:block;font:700 .7em/1.4 var(--sans);color:var(--link);margin-bottom:.4em}
 #core .core-group p {margin:0;color:var(--ink-soft);font:400 clamp(16px,1.15vw,18px)/1.9 var(--sans)}
 #core .core-group-items {grid-area:items;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw}
-#core #wmso .core-group-items {grid-template-columns:1fr}
 #core .core-card {display:flex;flex-direction:column;align-items:start;justify-content:start;border-top:3px solid var(--sky);padding:22px 0;transform:none}
 #core .core-card h3 {font-size:clamp(20px,1.6vw,25px)}
 #core .core-card-link {display:inline-block;margin-top:16px;color:var(--link);font:700 16px/1.5 var(--sans)}
@@ -128,12 +126,11 @@ html[lang=en] #core .core-group h3 small {display:block;font:700 .7em/1.4 var(--
 #core .concept-film-frame::after {display:none}
 #core .concept-film-caption {margin-top:20px;padding:0}
 #core .concept-film-detail {display:grid;grid-template-columns:1fr auto;align-items:start;gap:8px 32px}
-#core .concept-film-detail .concept-film-toggle {grid-area:1/2/3/3}
+#core .concept-film-detail .concept-film-toggle {grid-area:1/2}
 #core .concept-film-detail .concept-film-credit {font-size:14px;max-width:900px}
-#core .concept-label {font:700 clamp(20px,2vw,27px)/1.55 var(--sans);color:var(--ink);margin:0 0 8px}
 #core .concept-film-credit {color:var(--ink-soft);line-height:1.7}
 #core .concept-film-credit a {color:var(--link)}
-#core .concept-film-toggle {flex:none;padding:10px 20px;cursor:pointer;border:1px solid var(--link);background:white;color:var(--link);font:600 15px/1.4 var(--sans);border-radius:3px}
+#core .concept-film-toggle {flex:none;margin:0;padding:10px 20px;cursor:pointer;border:1px solid var(--link);background:white;color:var(--link);font:600 15px/1.4 var(--sans);border-radius:3px}
 #core .concept-film-toggle:hover {color:var(--ink);background:var(--mist)}
 .common-tools .tools-grid {display:block;margin-top:22px;border-top:1px solid var(--rule)}
 .common-tools .tools-group {border:0;border-bottom:1px solid var(--rule);padding:0;background:#fff}
@@ -228,7 +225,6 @@ html[lang=en] #site-header .brand {font-size:17px}
   .vision-feature,.case-list,.case-library .case-card,.common-tools .tools-list,#core .core-group-items {grid-template-columns:1fr;gap:24px}
   #introduction .hero-art {margin-inline:auto;width:min(100%,380px)}
   #core .core-group {gap:16px}
-  #core .core-group--orchestration {grid-template-columns:1fr;grid-template-areas:"photo" "description" "items"}
   #core .core-card {padding-block:15px}
   #core .concept-film-detail {display:flex;flex-direction:column;gap:14px}
   #core .concept-film-detail .concept-film-toggle {order:-1}

@@ -6,10 +6,9 @@ html:has(#contact:target){scroll-behavior:auto}
 .visual-hero::after{position:absolute;content:"";pointer-events:none;inset:0;z-index:-1;background:linear-gradient(90deg,#071c2e 36.5%,#071c2ed9 39.5%,#071c2e8c 43%,#071c2e00 48.5%)}
 .hero-film-content{display:flex;align-items:center;padding-left:5.25vw}
 .hero-film-copy{position:relative;max-width:39.5vw}
-.visual-hero .hero-title{margin:clamp(16px,1.6vw,32px) 0 0;font:700 clamp(25px,3.68vw,75px)/1.43 var(--sans);letter-spacing:.015em;color:white;text-shadow:0 2px 16px #01182988}
+.visual-hero .hero-title{margin:0;font:700 clamp(25px,3.68vw,75px)/1.43 var(--sans);letter-spacing:.015em;color:white;text-shadow:0 2px 16px #01182988}
 .visual-hero .hero-title .hero-line{color:white;white-space:nowrap}
 html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-height:1.14;letter-spacing:-.035em}
-.visual-hero .blue-label{color:#d3edff}
 /* The stop button of the film: for the keyboard and screen readers, on the screen only while it has the focus. */
 .hero-film-toggle{position:absolute;right:4.6%;bottom:5.4%;display:flex;align-items:center;justify-content:center;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;color:white;background:#061422b3;cursor:pointer}
 .hero-film-toggle[hidden]{display:none}
@@ -25,9 +24,9 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
  .visual-hero{min-height:0;display:flex;flex-direction:column}
  .visual-hero .hero-film,.visual-hero .film-fallback{position:static;width:100%;margin-block:0}
  .visual-hero::after{bottom:auto;aspect-ratio:20/9;background:linear-gradient(0deg,#071c2e,transparent 12%)}
- .hero-film-content{padding:18px 5.25% 29px}
+ .hero-film-content{padding:26px 5.25% 34px}
  .hero-film-copy{max-width:none}
- .visual-hero .hero-title{font-size:clamp(22px,6.4vw,36px);margin:10px 0 20px}
+ .visual-hero .hero-title{font-size:clamp(22px,6.4vw,36px)}
  html[lang=en] .visual-hero .hero-title{font-size:clamp(25px,7vw,44px)}
  .hero-film-toggle{bottom:auto;top:calc(45vw - 58px);right:5.25%}
 }
@@ -45,7 +44,7 @@ html[lang=en] .visual-hero .hero-title{font-size:clamp(29px,4.1vw,80px);line-hei
 .home-offer .offer-need{font:700 14px/1.55 var(--sans);color:var(--link)}
 .home-offer .offer-list h3{margin:4px 0 6px}
 .home-offer .offer-close{margin-top:20px}
-html[lang=ja] :is(.home-offer h3,.home-offer p,#core #core-title,#core .concept-label){word-break:auto-phrase}
+html[lang=ja] :is(.home-offer h3,.home-offer p,#core #core-title){word-break:auto-phrase}
 html[lang=ja] #purpose #purpose-title{word-break:keep-all}
 @media(max-width:830px){
  .home-offer .offer-list{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -63,7 +62,16 @@ html[lang=ja] #purpose #purpose-title{word-break:keep-all}
  html body :is(.skip-link,#top video,#top img,#top .hero-film-toggle){display:none}
  html body #top::after{content:none}
  html body #top{background:white;min-height:0;height:auto}
- html body #top :is(.blue-label,.hero-title,.hero-line){color:var(--ink);text-shadow:none}
+ html body #top :is(.hero-title,.hero-line){color:var(--ink);text-shadow:none}
+ html body #top .hero-film-content{padding-block:6px}
+ #purpose #purpose-title{break-after:avoid}
+ #purpose .cg-still{break-inside:avoid;break-before:avoid}
+ #core .core-group{break-inside:avoid}
+}
+/* A grid does not keep a heading with the first entry below it; a plain list does. */
+@media print and (orientation:portrait){
+ #tools .tools-list,.home-offer .offer-list{display:block}
+ .home-offer .offer-list>li+li{margin-top:26px}
 }
 /* Without scripts the browser would lay its own bar over the film: the still picture stands there instead. */
 @media screen and (scripting:none){#top .hero-film{display:none}#top .film-fallback[hidden]{display:block!important}}
