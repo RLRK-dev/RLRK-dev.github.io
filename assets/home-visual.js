@@ -1,49 +1,33 @@
+// The film of the opening runs by itself, over and over, without any controls on the screen.
+// The one button is for the keyboard and for screen readers: it is seen only while it has the focus.
 (() => {
   const film = document.querySelector('#hero-film');
   if (!film) return;
   const ja = document.documentElement.lang === 'ja';
   const toggle = document.querySelector('#hero-film-toggle');
-  const bar = document.querySelector('.film-controls');
-  const time = bar.querySelector('output');
-  const seek = bar.querySelector('input');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = film.getBoundingClientRect().bottom > 0;
   let intent = 'auto';
   let failed = false;
-  const clock = value => '0:' + String(Math.floor(value)).padStart(2, '0');
 
-  function progress() {
-    const t = film.currentTime;
-    time.value = clock(t);
-    seek.value = t;
-    seek.style.setProperty('--played', (100 * t / seek.max) + '%');
-    seek.setAttribute('aria-valuetext', clock(t));
-  }
   function sync() {
-    const label = film.paused ? (ja ? '動画を再生' : 'Play video') : (ja ? '動画を一時停止' : 'Pause video');
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
+    toggle.setAttribute('aria-label', film.paused ? (ja ? '動画を再生' : 'Play video') : (ja ? '動画を一時停止' : 'Pause video'));
     toggle.dataset.playing = String(!film.paused);
-  }
-  function load() {
-    if (!film.hasAttribute('src')) film.src = film.dataset.src;
   }
   function playback() {
     const auto = !reduced.matches && !navigator.connection?.saveData;
     if (failed || document.hidden || !visible || intent === 'pause' || (intent === 'auto' && !auto)) {
       film.pause();
     } else {
-      load();
+      if (!film.hasAttribute('src')) film.src = film.dataset.src;
       film.play().catch(sync);
     }
   }
-  film.addEventListener('loadedmetadata', () => { seek.max = film.duration; progress(); });
   film.addEventListener('play', sync);
   film.addEventListener('pause', sync);
-  film.addEventListener('timeupdate', progress);
   film.addEventListener('error', () => {
     failed = true;
-    bar.hidden = true;
+    toggle.hidden = true;
     film.hidden = true;
     document.querySelector('.film-fallback').hidden = false;
   });
@@ -51,21 +35,14 @@
     intent = film.paused ? 'play' : 'pause';
     playback();
   });
-  seek.addEventListener('input', () => {
-    load();
-    film.currentTime = +seek.value;
-    progress();
-  });
   document.addEventListener('visibilitychange', playback);
   reduced.addEventListener('change', () => { intent = 'auto'; playback(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     playback();
   }).observe(film);
-  bar.hidden = false;
-  // Without automatic play, look whether there is a film at all: if not, the picture stands without controls.
-  if (reduced.matches) { film.preload = 'metadata'; load(); }
-  sync(); progress(); playback();
+  toggle.hidden = false;
+  sync(); playback();
 })();
 
 // Without JS or in print the complete text and all technology links are available.

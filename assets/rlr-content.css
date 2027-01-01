@@ -1,8 +1,5 @@
 /* RLR 柏の葉  日本語サイトの補足スタイル */
 #core .core-group-head::before{content:none;display:none}
-#top .case-link{position:absolute;right:4.6%;top:5%;display:inline-flex;align-items:center;min-height:38px;text-decoration:none;color:white;background:#071c2eba;padding:7px 15px;border-radius:3px;font-size:14px;line-height:1.5;letter-spacing:.02em}
-#top .case-link:hover{text-decoration:underline;text-underline-offset:.2em}
-#top .case-link:focus-visible{outline-color:#fff}
 #top .hero-title{word-break:keep-all}
 #introduction h2{font:700 clamp(25px,2.4vw,35px)/1.5 var(--sans);letter-spacing:.01em;margin:0 0 22px;color:var(--ink)}
 #introduction .hero-copy{max-width:none}
@@ -72,13 +69,12 @@ body .footer-details{flex-wrap:wrap}
  .rlr-contents>div{width:100%}
  .rlr-contents a{font-size:14px;padding:14px 0;letter-spacing:0}
  .rlr-contents a:after{display:none}
- #top .case-link{font-size:12px;padding:4px 9px;min-height:31px;top:10px;right:4%}
  #top .hero-film-copy{max-width:none}
  body .footer-details{gap:20px}
 }
 @media(min-width:731px) and (max-width:830px){#top .hero-film-copy{max-width:47vw}}
 @media(max-width:370px){#introduction .home-vision-link a{font-size:14px}}
-@media print{.rlr-contents,#top .case-link,.concept-film-toggle{display:none}}
+@media print{.rlr-contents,.concept-film-toggle{display:none}}
 #core .core-group--skill>.core-card-link{grid-column:1/-1;margin:0;justify-self:start}
 #contact{scroll-margin-top:calc(var(--mast) + 16px)}
 #core .core-group--skill{grid-template-areas:"description" "items" "more"}
@@ -200,7 +196,7 @@ body .site-footer .footer-meta{font:400 13px/1.7 var(--sans);letter-spacing:0;te
 .keep{display:inline-block}
 .nb{white-space:nowrap}
 /* Japanese running text: end a line between phrases where the browser can */
-:where(html[lang=ja] main) :is(p,dd,li,.case-link){word-break:auto-phrase}
+:where(html[lang=ja] main) :is(p,dd,li){word-break:auto-phrase}
 html[lang=ja] main :is(.way a,.rlr-link,.read,h1,h2,h3){word-break:auto-phrase}
 #main :is(h2,h3,h4,dt,summary){text-wrap:balance}
 #main figcaption{word-break:auto-phrase}
@@ -360,11 +356,6 @@ html:has(#site-header.is-tall){--mast:0px}
 .sample-docs .sample-body{container:sample-body / inline-size}
 @container sample-body (min-width:33em){.sample-docs dl>div{grid-template-columns:minmax(0,1fr) minmax(0,2.75fr)}}
 @media print{.sample-docs>summary::after{content:none}.sample-docs dl>div{break-inside:avoid}}
-/* Home: the label of the film stays clear of the headline and the buttons, also when the letters are enlarged. */
-@media(min-width:1121px){#top .case-link{max-width:44vw}html[lang=en] #top .case-link{max-width:42vw}}
-/* one line at the usual size (14 px); narrower as the letters grow */
-@media(min-width:731px) and (max-width:1120px){html body #top a.case-link{max-width:calc(39vw + max(0px,(21px - 1em)*24))}}
-@media(max-width:730px){#top .case-link{max-width:92%;overflow-wrap:anywhere}}
 #main #core{scroll-margin-top:12px}
 /* Tool names: as many as fit in a row; a long name may break when the letters are enlarged. */
 #tools.common-tools .tool-brands{display:flex;flex-wrap:wrap;gap:10px 16px}

@@ -243,5 +243,5 @@ html[lang=en] #site-header .brand {font-size:17px}
 }
 @media print {
   #core .core-group[hidden] {display:grid!important}
-  body .technology-switch,.film-controls,.routing-chapters {display:none}
+  body .technology-switch,.routing-chapters {display:none}
 }
