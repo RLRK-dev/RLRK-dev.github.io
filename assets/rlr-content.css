@@ -91,6 +91,7 @@ body .footer-details{flex-wrap:wrap}
 .detail h3{font-size:clamp(18px,1.55vw,23px)}
 .detail main p{color:var(--ink-soft);font-size:clamp(16px,1.15vw,18px);max-width:47em}
 .detail .lead{padding-bottom:clamp(28px,4vw,56px)}
+.detail .lead>h1:first-child{margin-top:0}
 .detail .lead p{font-size:clamp(17px,1.28vw,20px)}
 .detail .section-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:7%;padding:clamp(36px,4.25vw,64px) 0;border-top:1px solid var(--rule);scroll-margin-top:18px}
 .detail .section-row :is(h2,h3)+p,.detail .section-row p+p{margin-top:12px}
