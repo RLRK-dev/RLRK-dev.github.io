@@ -54,6 +54,10 @@ html[lang=ja] #purpose #purpose-title{word-break:normal;line-break:strict;letter
 #offer .offer-lead{max-width:none}
 .reading-actions .construction-note{font-size:15px;color:var(--ink-soft)}
 .home-contact-action .reading-actions{margin-top:0;padding:20px 0 35px;border-top:1px solid var(--rule)}
+.home-contact-action .contact-scope{margin:0;font-size:clamp(15px,1.17vw,18px);line-height:1.75;color:var(--ink-soft)}
+.home-contact-action .contact-scope:first-child{padding-top:20px;border-top:1px solid var(--rule)}
+.home-contact-action .contact-scope+.reading-actions{padding-top:10px;border-top:0}
+.home-contact-action .contact-scope+.reading-actions .construction-note{font-size:clamp(15px,1.17vw,18px);line-height:1.75}
 body .footer-page-links{gap:8px 22px}
 body .footer-page-links a{color:var(--ink);text-decoration:none}
 body .footer-page-links a:hover{text-decoration:underline}
@@ -269,7 +273,7 @@ html[lang=en] .detail .terms>div{grid-template-columns:8.5em minmax(0,1fr)}
 .common-tools .tool-brand:not(:only-child){min-width:max-content}
 .common-tools .tool-brand:only-child .tool-name{white-space:normal}
 .common-tools .tool-brand:only-child{max-width:none;grid-column:1/-1}
-.home-contact-action .construction-note{text-wrap:pretty;word-break:auto-phrase}
+.home-contact-action :is(.contact-scope,.construction-note){text-wrap:pretty;word-break:auto-phrase}
 @media(max-width:360px){html[lang=en] .rlr-contents a{font-size:12px}}
 @media(max-width:430px){html[lang=en] .study .blue-label{letter-spacing:.03em}}
 /* Larger letters (text enlarged in the browser): lines may break where they would otherwise run out of the page. */
