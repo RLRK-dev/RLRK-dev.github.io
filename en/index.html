@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="RLR Kashiwanoha aims to automate the full range of manual tasks in manufacturing. We are developing AI-based robot control for adjusting motions and selecting the next action."
+      content="RLR Kashiwanoha aims to automate the full range of manual tasks in manufacturing. We are developing AI-based control techniques to help robots adjust their movements to the state of a part and choose the next action as work progresses."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://rlrk-dev.github.io/en/" />
@@ -15,7 +15,7 @@
     <link rel="alternate" hreflang="x-default" href="https://rlrk-dev.github.io/" />
     <link rel="sitemap" type="application/xml" href="https://rlrk-dev.github.io/sitemap.xml" />
 
-    <!-- social-meta:start --><meta property="og:type" content="website"><meta property="og:site_name" content="RLR Kashiwanoha"><meta property="og:title" content="RLR Kashiwanoha — AI Robot Control Development for Production Lines"><meta property="og:description" content="RLR Kashiwanoha aims to automate the full range of manual tasks in manufacturing. We are developing AI-based robot control for adjusting motions and selecting the next action."><meta property="og:url" content="https://rlrk-dev.github.io/en/"><meta property="og:image" content="https://rlrk-dev.github.io/assets/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="RLR Kashiwanoha — AI robot control development for production lines"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RLR Kashiwanoha","url":"https://rlrk-dev.github.io/","logo":"https://rlrk-dev.github.io/assets/apple-touch-icon.png","description":"RLR Kashiwanoha aims to automate the full range of manual tasks in manufacturing. We are developing AI-based robot control for adjusting motions and selecting the next action."}</script><!-- social-meta:end --><title>RLR Kashiwanoha — AI Robot Control Development for Production Lines</title>
+    <!-- social-meta:start --><meta property="og:type" content="website"><meta property="og:site_name" content="RLR Kashiwanoha"><meta property="og:title" content="RLR Kashiwanoha — AI Robot Control Development for Production Lines"><meta property="og:description" content="RLR Kashiwanoha aims to automate the full range of manual tasks in manufacturing. We are developing AI-based control techniques to help robots adjust their movements to the state of a part and choose the next action as work progresses."><meta property="og:url" content="https://rlrk-dev.github.io/en/"><meta property="og:image" content="https://rlrk-dev.github.io/assets/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="RLR Kashiwanoha — AI robot control development for production lines"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RLR Kashiwanoha","url":"https://rlrk-dev.github.io/","logo":"https://rlrk-dev.github.io/assets/apple-touch-icon.png","description":"RLR Kashiwanoha aims to automate the full range of manual tasks in manufacturing. We are developing AI-based control techniques to help robots adjust their movements to the state of a part and choose the next action as work progresses."}</script><!-- social-meta:end --><title>RLR Kashiwanoha — AI Robot Control Development for Production Lines</title>
 
     <style>
       :root {
@@ -1783,7 +1783,7 @@
     <h2 id="introduction-title">Our research goal</h2>
     <p class="hero-lead"><span class="hero-lead-part">Our goal at RLR Kashiwanoha is to automate the full range of manual tasks in manufacturing.</span>
     <span class="hero-lead-part">We are developing AI-based control techniques to help robots adjust their movements to the state of a part and choose the next action as work progresses.</span>
-    <span class="hero-lead-part">We currently assess the feasibility of automation and develop prototype robot control programs, both in simulation.</span></p>
+    <span class="hero-lead-part">We currently use simulation both to assess the feasibility of automation and to develop prototypes of robot control programs.</span></p>
     <p class="home-vision-link"><a href="/en/vision/">Read about our research direction →</a><a href="/en/cases/">See the case studies →</a></p>
   </div>
 </section>
@@ -1797,7 +1797,7 @@
       <p>Even when workers assemble the same product, parts can vary in position and orientation. Some parts also change shape as they are handled.</p>
       <p>During cable routing, for example, a bend in the cable can leave the terminal misaligned with the connection point even when the robot arm reaches its target position.</p>
       <p>A worker decides whether moving their arm or wrist will bring the terminal into alignment or whether they need to grasp the cable again. One challenge is to enable a robot to make that decision.</p>
-      <p>The same part may need to be installed in a different position or orientation when the product changes. Another technical challenge is to reuse motions the robot has already learned to reduce the effort of teaching those motions from scratch during a changeover.</p>
+      <p>The same part may need to be installed in a different position or orientation when the product changes. Another challenge is to adapt previously learned motions to these new conditions so that operators have less to teach the robot from scratch.</p>
     </div></div>
   </div></div>
  </div>
@@ -1821,7 +1821,7 @@
    <h3 id="technology-wmso-title">2. Choosing the next action</h3>
    <div class="core-copy">
     <p>We divide a sequence of work into actions such as grasping, carrying, aligning and installing, and define the conditions for starting and completing each one.</p>
-    <p>We are studying how to check these conditions using sensor data about the workpiece. The aim is to determine whether to proceed and, if necessary, which earlier action to repeat. If no action is possible, the robot would stop and wait for an operator to check the situation.</p>
+    <p>We are studying how to compare sensor readings about the workpiece with the conditions for starting and completing each action. The aim is to decide whether to move on, adjust the current motion and continue, or return to an earlier step. If no action is possible, the robot would stop and wait for an operator to check the situation.</p>
     <a class="rlr-link" href="/en/technology/#wmso">See how actions are linked →</a>
    </div>
   </div>
