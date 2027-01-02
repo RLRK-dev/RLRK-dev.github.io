@@ -1780,9 +1780,9 @@
 </section><!-- visual-hero:end -->
 <section class="shell hero" id="introduction" aria-labelledby="introduction-title">
   <div class="hero-copy">
-    <h2 id="introduction-title">Our vision</h2>
+    <h2 id="introduction-title">Our research goal</h2>
     <p class="hero-lead"><span class="hero-lead-part">RLR Kashiwanoha researches and develops AI-based robot control for all kinds of manual work on the factory floor.</span>
-    <span class="hero-lead-part">We aim to reduce the effort of teaching motions from scratch every time a product changes. We are working toward production lines where robots apply the motions they have learned and carry out whole sequences of work such as assembly and material handling.</span>
+    <span class="hero-lead-part">We want robots to reuse motions learned for one product when working on another. This would reduce the need to teach those motions from scratch each time the product changes.</span>
     <span class="hero-lead-part">At present, we evaluate the feasibility of automation and carry out research and prototype development of robot control, both in simulation.</span></p>
     <p class="home-vision-link"><a href="/en/vision/">Read about our research direction →</a><a href="/en/cases/">See the case studies →</a></p>
   </div>
@@ -1795,8 +1795,8 @@
     <figure class="cg-still"><img src="/assets/line-workspace.webp?v=4f5276303b07" alt="CG image of an assembly process with robot arms" width="790" height="444" loading="lazy" decoding="async"><figcaption>Work area on a production line</figcaption></figure>
     <div class="purpose-bottom"><div class="purpose-copy">
       <p>On the factory floor, the movements and steps required can change even when the same product is being assembled, depending on factors such as the position and orientation of the parts and how they deform during the work. Workers notice these changes and adapt what they do to the situation.</p>
-      <p>For example, when routing and installing a cable, changing the grip makes the cable bend differently and changes the position and orientation of the terminal at its end. The worker judges whether they can align the terminal with the connection point by adjusting the movement of their arm or wrist, or whether they need to grasp the cable again.</p>
-      <p>When this kind of work is automated with a robot, accurately reproducing motions taught in advance does not always lead to the same result. This is because the terminal may still be in the wrong position or orientation for installation, even when the robot arm has reached its target position.</p>
+      <p>During cable routing, the way the cable bends can leave the terminal misaligned even when the robot arm reaches its target position.</p>
+      <p>A worker decides whether moving their arm or wrist will bring the terminal into alignment or whether they need to grasp the cable again.</p>
       <p>To automate manual work, robot control needs to incorporate the way workers adjust their movements and make decisions in response to the situation.</p>
     </div></div>
   </div></div>
@@ -1813,7 +1813,7 @@
    <div class="core-copy">
     <p id="technology-imitation-title">In imitation learning, we pair each example motion with the state of the robot and the workpiece at that moment. The robot learns its base motions from these examples.</p>
     <p id="technology-reinforcement-title">In reinforcement learning, the robot learns from the outcomes of its actions how to adjust the base motions to the state of the workpiece.</p>
-    <p>This lets the robot start from the base motions it has learned and adjust the path of its arm and the movement of its gripper as the position, orientation or shape of the workpiece changes.</p>
+    <p>We are studying how to combine these two learning methods to adjust the path of the arm and the movement of the gripper as the workpiece changes position, orientation or shape.</p>
     <a class="rlr-link" href="/en/technology/#gqarl">See how motions are learned and corrected →</a>
    </div>
   </div>
@@ -1821,12 +1821,12 @@
    <h3 id="technology-wmso-title">2. Choosing the next action</h3>
    <div class="core-copy">
     <p>We divide a sequence of work into actions such as grasping, carrying, aligning and installing, and define the conditions for starting and completing each one.</p>
-    <p>The robot compares the state of the workpiece captured by its sensors with these conditions. It then decides whether to move on to the next action or go back and try again, and which action to go back to. If there is no action it can carry out, work stops and an operator checks the situation.</p>
+    <p>We are studying how to check these conditions using sensor data about the workpiece. The aim is to determine whether to proceed and, if necessary, which earlier action to repeat. If no action is possible, the robot would stop and wait for an operator to check the situation.</p>
     <a class="rlr-link" href="/en/technology/#wmso">See how actions are linked →</a>
    </div>
   </div>
   <div class="core-close">
-   <p>We are integrating these two technologies and testing the whole sequence of work in simulation, from picking up parts to assembling them.</p>
+   <p>We are testing in simulation whether combining these two technologies enables a robot to perform the full sequence from picking up parts to assembling them.</p>
    <p>Our goal is a production line where, even when the product changes, robots can apply the motions they have already learned and take on a wide range of manual work, with less effort spent on teaching motions from scratch again.</p>
   </div>
   <figure class="concept-film">
@@ -1875,7 +1875,7 @@
   <h2 id="offer-title">Our services</h2>
   <p class="offer-lead">We offer the following two services, both carried out in simulation. You can choose either one or both, depending on your goal.</p>
   <ul class="offer-list">
-   <li><span class="offer-need">You want to know whether a task can be automated</span><h3>Simulation-based evaluation of automation feasibility</h3><p>We identify the conditions under which a task can be automated and the challenges that remain. For example, we vary where a cable is supported and how the robot moves, and compare the results. This gives you a basis for deciding, before you order equipment, whether to revise the process conditions or the robot control.</p></li>
+   <li><span class="offer-need">You want to know whether a task can be automated</span><h3>Simulation-based evaluation of automation feasibility</h3><p>We identify the conditions under which a task can be automated and the challenges that remain.</p></li>
    <li><span class="offer-need">You want to prototype a control method and test it</span><h3>Research and prototype development of robot control</h3><p>We develop a prototype control program and check whether it meets the agreed conditions for motion and quality.</p></li>
   </ul>
   <p class="offer-close">Tests on physical hardware are not included. Simulation results do not guarantee that a process or a control program will work on physical hardware or in production.</p>
